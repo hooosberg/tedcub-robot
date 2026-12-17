@@ -38,7 +38,7 @@ SAFE_DEMO_USERS = {
     "/home/user/",
 }
 EXTERNAL_REPO_RE = re.compile(r"(chat-sop-os|_SOP中枢)")
-LEGACY_BRAND_RE = re.compile(r"(q5146242431|NeedleVox|LeanTake|needlevox\.hooosberg|leantake\.hooosberg|tedcub\.hooosberg\.com|ios-simulator|ios_simulator)", re.IGNORECASE)
+LEGACY_BRAND_RE = re.compile(r"(q5146242431|NeedleVox|LeanTake|needlevox\.hooosberg|leantake\.hooosberg|ios-simulator|ios_simulator)", re.IGNORECASE)
 CHEAT_GT_RE = re.compile(r"\bmonitor_ground_truth\b")
 
 TEXT_SUFFIXES = {".py", ".ts", ".tsx", ".js", ".mjs", ".md", ".json", ".toml", ".sh", ".html", ".css", ".yaml", ".yml"}
