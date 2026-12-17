@@ -17,11 +17,13 @@
   <p>
     <a href="./README.md">English</a> ·
     <strong>简体中文</strong> ·
+    <a href="https://hooosberg.com/apps/tedcub-robot/?utm_source=tedcub_robot&utm_medium=readme">产品介绍页</a> ·
     <a href="./docs/TECHNICAL_REPORT.md">工程技术报告</a>（<a href="./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf">独立 PDF</a>） ·
     <a href="./docs/ARCHITECTURE.md">系统架构</a> ·
     <a href="https://github.com/hooosberg/tedcub-robot/releases/tag/v0.8.1">Release v0.8.1（1080p 对照视频 + PDF）</a> ·
     <a href="https://github.com/hooosberg/SOP.md">SOP.md 协议仓</a> ·
     <a href="https://github.com/hooosberg/tedcub">Tedcub 桌面 OS</a> ·
+    <a href="https://github.com/hooosberg/AgentLimb">AgentLimb 浏览器手脚</a> ·
     <a href="./THIRD_PARTY_NOTICES.md">第三方开源鸣谢</a>
   </p>
 </div>
@@ -222,8 +224,15 @@ tedcub-robot/
 
 ## 相关生态、引用与开源协议
 
-- **工程技术报告（`v0.8.1`）**：[docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md) · [独立 PDF](./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [Zenodo DOI（`10.5281/zenodo.25362312`）](https://doi.org/10.5281/zenodo.25362312) · [系统架构总览](./docs/ARCHITECTURE.md) · [阶段开发目标（M1–M4）](./docs/DEVELOPMENT_GOALS.md)
-- **Tedcub 开源家族**：[**SOP.md**](https://github.com/hooosberg/SOP.md)（纯文本工作流契约与 `trails.log` 底层协议） · [**Tedcub**](https://github.com/hooosberg/tedcub)（本地优先桌面聊天 OS 旗舰参考实例） · [**AgentLimb**](https://github.com/hooosberg/AgentLimb)（MIT Chrome MCP 浏览器控制桥）
+- **产品介绍页与工程技术报告（`v0.8.1`）**：[产品介绍页（hooosberg.com）](https://hooosberg.com/apps/tedcub-robot/?utm_source=tedcub_robot&utm_medium=readme) · [docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md) · [独立 PDF](./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [Zenodo DOI（`10.5281/zenodo.25362312`）](https://doi.org/10.5281/zenodo.25362312) · [系统架构总览](./docs/ARCHITECTURE.md) · [阶段开发目标（M1–M4）](./docs/DEVELOPMENT_GOALS.md)
+- **Tedcub × `SOP.md` 开源家族互链索引**：
+
+| 仓库 | 在整套栈中的定位 | 协同与反哺关系 | 相关链接 |
+|---|---|---|---|
+| **[`hooosberg/SOP.md`](https://github.com/hooosberg/SOP.md)** | 底层开放协议核（`*.sop.md`、`trails.log`、`run.yaml`、零依赖 CLI & MCP） | 已在 `v0.3.14` 反哺纳入本仓验证的 6 层抗记忆投毒写回门禁 | [GitHub](https://github.com/hooosberg/SOP.md) · [协议介绍](https://hooosberg.com/sop/?utm_source=tedcub_robot&utm_medium=readme) · [PyPI](https://pypi.org/project/sop-md/) |
+| **[`hooosberg/tedcub`](https://github.com/hooosberg/tedcub)** | 本地优先 AI 桌面聊天 OS（旗舰桌面参考实例） | 共享 `SOP.md` 程序性记忆、有界上下文经济学，并反哺接入感官膜脱水、历史截图瘦身与安灯熔断 | [GitHub](https://github.com/hooosberg/tedcub) · [独立官网](https://tedcub.hooosberg.com/zh?utm_source=tedcub_robot&utm_medium=readme) · [联合报告](https://hooosberg.com/sop/report/?utm_source=tedcub_robot&utm_medium=readme) |
+| **[`hooosberg/tedcub-robot`](https://github.com/hooosberg/tedcub-robot)** *（本仓）* | 100% 真物理 MuJoCo 具身机器人工作台与三赛道基准 | 在 1mm 严格物理裁判与原生 `Gemini Robotics-ER` 下实证 `SOP.md` 零训练跨会话进化 | [GitHub](https://github.com/hooosberg/tedcub-robot) · [产品介绍页](https://hooosberg.com/apps/tedcub-robot/?utm_source=tedcub_robot&utm_medium=readme) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25362312) |
+| **[`hooosberg/AgentLimb`](https://github.com/hooosberg/AgentLimb)** | 无状态 MIT Chrome MCP 浏览器手脚 | 与 Tedcub、`SOP.md` 协同执行真实浏览器动作，反哺新增动作后轻量 Delta 与 4 层错因标签 | [GitHub](https://github.com/hooosberg/AgentLimb) · [独立官网](https://agentlimb.com/?utm_source=tedcub_robot&utm_medium=readme) |
 - **参与贡献与安全披露**：见 [CONTRIBUTING.md](./CONTRIBUTING.md)、[SECURITY.md](./SECURITY.md) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 - **开源协议**：基于 [Apache License 2.0](./LICENSE) 开源；引用元数据见 [CITATION.cff](./CITATION.cff)。
 
