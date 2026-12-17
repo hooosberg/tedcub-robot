@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tedcub-robot"
+version = "0.8.1"
+description = "Tedcub Robot: Isolated real-physics MuJoCo robots, Host Controller, SOP.md lifelong memory, dual-engine supervisor, and Robot Control Workbench"
+readme = "README.en.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+  "mujoco>=3.3,<4",
+  "numpy>=2,<3",
+  "mcp>=1.20,<2",
+  "pillow>=11,<13",
+  "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.urls]
+Homepage = "https://github.com/hooosberg/tedcub-robot"
+Repository = "https://github.com/hooosberg/tedcub-robot"
+Issues = "https://github.com/hooosberg/tedcub-robot/issues"
+
+[project.scripts]
+tedcub-robot = "embodied_studio.cli:main"
+embodied-studio = "embodied_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+embodied_studio = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

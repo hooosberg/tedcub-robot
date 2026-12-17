@@ -1,0 +1,970 @@
+export type AppLocale = "en" | "zh-CN";
+
+export type TrailSign = "+" | "-" | "x" | "~" | "!";
+
+export interface TrailEntry {
+  sign: TrailSign;
+  target: string;
+  note: string;
+  timestamp: string;
+  until?: string;
+  req?: string[];
+  score?: number;
+  status?: string;
+  bucket?: "inhibited" | "cooling" | "check_req" | "active" | "faded";
+  source?: "hub" | "local";
+}
+
+export interface Persona {
+  id: string;
+  name: string;
+  avatar: string;
+  role: string;
+  bio?: string;
+  systemPrompt: string;
+  accentColor: string;
+  /** False while freshly drafted & waiting for first substantive topic; locked true once emerged or edited. */
+  profileInitialized?: boolean;
+  /** WeChat-style Contact Registration flag: false for ephemeral group delegates until explicitly added to Contacts. */
+  inContacts?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface LogicalAsset {
+  id: string;
+  label: string;
+  location: string;
+  kind: "file" | "folder" | "url" | "note";
+  addedAt: string;
+}
+
+export interface SopStep {
+  id: string;
+  title: string;
+  status: "pending" | "in_progress" | "done" | "blocked";
+}
+
+export interface SopRunState {
+  activeSopName: string;
+  goal: string;
+  status: "idle" | "running" | "waiting_approval" | "done";
+  currentStep: string;
+  steps: SopStep[];
+  lastDecision: string;
+  updatedAt: string;
+}
+
+export type TaskPlanStepStatus = "pending" | "in_progress" | "done" | "skipped" | "failed";
+
+export interface TaskPlanStep {
+  id: string;
+  title: string;
+  status: TaskPlanStepStatus;
+}
+
+export type InteractiveQuestionKind = "single" | "multi" | "confirm";
+
+export interface InteractiveQuestionOption {
+  id: string;
+  label: string;
+  description?: string;
+  recommended?: boolean;
+  confirmValue?: "yes" | "no";
+}
+
+export interface InteractiveQuestion {
+  id: string;
+  header?: string;
+  question: string;
+  kind: InteractiveQuestionKind;
+  options: InteractiveQuestionOption[];
+  allowCustom?: boolean;
+  customPlaceholder?: string;
+}
+
+export interface InteractivePromptPayload {
+  id: string;
+  title?: string;
+  source: "agy-acp" | "harness-pi" | "text-fallback";
+  questions: InteractiveQuestion[];
+  allowFreeformReply?: boolean;
+}
+
+export interface ExecutionStep {
+  id: string;
+  kind: "sop" | "thinking" | "tool" | "status";
+  title: string;
+  detail?: string;
+  outputPreview?: string;
+  state: "active" | "done" | "blocked" | "error";
+  durationMs?: number;
+}
+
+export interface SopActivationSummary {
+  engine: "upstream-core" | "fallback";
+  coreVersion?: string;
+  coreMode?: "local-dev" | "vendored" | "python-env" | "fallback";
+  mode: "matched" | "catalog" | "miss" | "offline" | "fast_path";
+  fastPathTarget?: string;
+  workspaceSource?: string;
+  matchedMasterId?: string;
+  matchedMasterTitle?: string;
+  matchScore?: number;
+  gate?: string;
+  unitsCount: number;
+  fieldNotesCount: number;
+  inhibitedCount: number;
+  coolingCount: number;
+  checkReqCount?: number;
+  availableMastersCount?: number;
+  contextBytes?: number;
+  durationMs: number;
+  units?: Array<{ ref: string; path: string }>;
+  fieldNotes?: Array<{ unit: string; notes: string[] }>;
+  inhibitedTargets?: string[];
+  coolingTargets?: string[];
+  checkReqTargets?: string[];
+  compactionHints?: string[];
+  warnings?: string[];
+  unfinishedRunsCount?: number;
+}
+
+export interface SopGraphValidationResult {
+  ok: boolean;
+  workspace?: string;
+  workspaceSource?: string;
+  counts?: {
+    masters: number;
+    registeredNodes: number;
+    mounts: number;
+    runsChecked: number;
+  };
+  errors: string[];
+  warnings: string[];
+  durationMs: number;
+}
+
+export interface SopBackpropResult {
+  ok: boolean;
+  workspace?: string;
+  unitRef?: string;
+  file?: string;
+  skippedDuplicate?: boolean;
+  entry?: string;
+  fieldNotesCount?: number;
+  softCapExceeded?: boolean;
+  consolidationHint?: string | null;
+  error?: string;
+}
+
+export interface SopSanitizeResult {
+  ok: boolean;
+  target?: string;
+  filesScanned: number;
+  findings: string[];
+  skippedNonUtf8: string[];
+  error?: string;
+}
+
+export interface SopUpstreamUpdateCheck {
+  ok: boolean;
+  upstreamRepo: string;
+  remoteCommitSha: string | null;
+  localCommitSha: string | null;
+  vendorCommitSha: string | null;
+  updateAvailable: boolean;
+  checkedAt: string;
+  error?: string;
+}
+
+export interface UpstreamCoreStatus {
+  available: boolean;
+  mode: "local-dev" | "vendored" | "python-env" | "fallback";
+  version: string;
+  commitSha?: string | null;
+  vendorCommitSha?: string | null;
+  localDirty?: boolean;
+  driftDetected?: boolean;
+  watching?: boolean;
+  hotReloadCount?: number;
+  lastHotReloadAt?: string | null;
+  syncedAt?: string | null;
+  upstreamRepo: string;
+  localDevConfigured: boolean;
+  vendorReady: boolean;
+}
+
+export interface ChatAttachment {
+  id: string;
+  name: string;
+  mimeType: string;
+  size: number;
+  kind: "image" | "file" | "folder";
+  /** Served URL under /api/uploads/:id, /api/artifacts/raw?path=..., or data URL preview */
+  url?: string;
+  /** Optional relative storage filename inside data/uploads/ (for pasted/uploaded blobs) */
+  storageName?: string;
+  /** Direct local filesystem path (for zero-upload dragged files/folders/images) */
+  localPath?: string;
+  /** Extracted plain-text excerpt for text/code/markdown files so AI can inspect directly */
+  textExcerpt?: string;
+}
+
+export interface GroupOriginExcerpt {
+  role: "user" | "assistant";
+  speakerName: string;
+  content: string;
+  createdAt?: string;
+}
+
+export interface GroupOriginContext {
+  sourceRoomId?: string;
+  leadPersonaId?: string;
+  leadPersonaName: string;
+  totalTurns: number;
+  excerpts: GroupOriginExcerpt[];
+}
+
+export interface ChatMessage {
+  id: string;
+  segmentId: string;
+  role: "user" | "assistant" | "system";
+  personaId?: string;
+  personaName?: string;
+  personaAvatar?: string;
+  content: string;
+  attachments?: ChatAttachment[];
+  createdAt: string;
+  estimatedTokens: number;
+  meta?: {
+    kind?:
+      | "rollover_notice"
+      | "tool_guard"
+      | "sop_update"
+      | "group_review_topic"
+      | "group_review_opinion"
+      | "group_origin_context"
+      | "client_notice"
+      | "normal";
+    fromSegmentId?: string;
+    toSegmentId?: string;
+    carriedWindowCount?: number;
+    topicSummary?: string;
+    reviewId?: string;
+    personaRole?: string;
+    reviewStatus?: "done" | "error";
+    originContext?: GroupOriginContext;
+    toolCalls?: Array<{ name: string; status: "allowed" | "blocked"; summary: string }>;
+    fileMutations?: FileMutationRecord[];
+    steps?: ExecutionStep[];
+    plan?: TaskPlanStep[];
+    interactivePrompt?: InteractivePromptPayload;
+    sopActivation?: SopActivationSummary;
+    durationMs?: number;
+    aborted?: boolean;
+    timedOut?: boolean;
+    error?: string;
+    /** Model identifier active when this message was sent or generated */
+    model?: string;
+    /** Provider/runtime mode active when this message was sent or generated */
+    provider?: string;
+    /** Cross-room dispatch badge on the receiving user message ("📨 X 派单"). */
+    source?: "dispatch";
+    fromRoomId?: string;
+    fromPersonaName?: string;
+    reason?: string;
+    /** Manager-room bookkeeping lines written by tedcub_workspace (zero-token, never wake an AI). */
+    workspaceEvent?: "dispatch_out" | "dispatch_receipt" | "workspace_result" | "dispatch_daily_override";
+    /** Room the event relates to (the worker room for dispatch_out / receipt). */
+    targetRoomId?: string;
+    targetName?: string;
+  };
+}
+
+export interface SegmentMeta {
+  segmentId: string;
+  index: number;
+  messageCount: number;
+  estimatedTokens: number;
+  startedAt: string;
+  closedAt?: string;
+  rolloverReason?: string;
+  carriedWindowCount?: number;
+  /** Concise bookmark title auto-generated on rollover (or dynamically inferred). */
+  topicSummary?: string;
+  /** Optional short preview snippet of the segment's focus. */
+  previewText?: string;
+  /** Optional external CLI session UUID bound 1:1 to this segment (reset on rollover). */
+  cliSessionId?: string;
+  /** External CLI provider mode that owns cliSessionId (prevents cross-CLI session mismatch). */
+  cliSessionProvider?: string;
+  /** Timestamp of the persona version last synced into this segment's CLI session. */
+  cliPersonaSyncedAt?: string;
+  /** Immutable concise Baton summarizing the previous segment (generated once on rollover). */
+  carryoverBaton?: string;
+  /** How carryoverBaton was generated ("llm" or "local"). */
+  carryoverBatonSource?: "llm" | "local";
+  /** Fixed count of raw tail messages from previous segment pinned as immutable prefix for this segment. */
+  carryoverTailCount?: number;
+  /** Immutable hot-context snapshot pinned at segment start to keep Prefix KV Cache warm. */
+  hotContextSnapshot?: string;
+  /** Digest of hot-context at last sync into this segment (used to emit lightweight deltas on resumed turns). */
+  hotContextDigest?: string;
+  /** Model-reported inputTokens on Turn 1 of this segment (static CLI/tool-schema baseline subtracted for rollover delta). */
+  baselineInputTokens?: number;
+}
+
+export interface SegmentBookmark {
+  segmentId: string;
+  index: number;
+  topicSummary: string;
+  previewText?: string;
+  messageCount: number;
+  estimatedTokens: number;
+  startedAt: string;
+  closedAt?: string;
+  isActive: boolean;
+}
+
+export type ChatRoomKind = "direct" | "group";
+
+export type SquadTaskNodeStatus =
+  | "pending"
+  | "running"
+  | "done"
+  | "paused"
+  | "skipped"
+  | "error";
+
+export interface SquadTaskNode {
+  personaId?: string;
+  name: string;
+  role: string;
+  task: string;
+  dependsOn?: string[];
+  subRoomId?: string;
+  status: SquadTaskNodeStatus;
+  replySummary?: string;
+  statusReason?: string;
+  startedAt?: string;
+  completedAt?: string;
+}
+
+export interface RoomSquadState {
+  leadPersonaId?: string;
+  projectTitle: string;
+  mainBrief: string;
+  phase: "idle" | "assembling" | "dispatching" | "summarizing" | "paused" | "done" | "error";
+  pausedAtIndex?: number;
+  pausedMemberName?: string;
+  pendingFollowUps?: string[];
+  nodes: SquadTaskNode[];
+  updatedAt: string;
+}
+
+export type RoomAuthPreset = "readonly" | "workspace" | "full-auto";
+export type RoomAuthAction = "allow" | "ask" | "deny";
+export type RoomAuthCapability =
+  | "read"
+  | "edit"
+  | "bash"
+  | "web"
+  | "mcp"
+  | "external_directory"
+  /** Cross-room orchestration (UI name: 主管). Only meaningful on direct rooms; default deny. */
+  | "orchestrate";
+
+export interface RoomAuthState {
+  preset: RoomAuthPreset;
+  capabilities?: Partial<Record<RoomAuthCapability, RoomAuthAction>>;
+  allowedDirectories?: string[];
+  sessionGrants?: string[];
+  /** When true (default), dynamically bind this chat's currently focused project directory into allowedDirectories. */
+  autoBindFocusDir?: boolean;
+  updatedAt: string;
+}
+
+export interface PendingDispatchReport {
+  /** Manager room that originated (or took over) the pending dispatch report. */
+  requestedByRoomId: string;
+  /** ISO timestamp when the dispatch started. */
+  dispatchAt: string;
+  /** Optional dispatch reason for clear receipt context. */
+  reason?: string;
+  /** True once the initial dispatch turn settled while detached self_check work stayed active. */
+  awaitingSelfCheck?: boolean;
+}
+
+export interface PendingSupervisorHandoffNotice {
+  fromRoomId?: string;
+  fromName?: string;
+  toRoomId: string;
+  toName: string;
+  reason?: string;
+  at: string;
+}
+
+export interface VirtualRoom {
+  id: string;
+  kind?: ChatRoomKind;
+  primaryPersonaId?: string;
+  /** When a direct persona chat is packed into a Semantic Packing Group, points to that group's room id. */
+  parentGroupId?: string;
+  /** True when the user explicitly opened or chatted in this 1-on-1 room (keeps auto squad sub-rooms out of Sidebar). */
+  userInitiatedDirect?: boolean;
+  /** Current direct supervisor room id for an employee room (set on create/dispatch/handoff). */
+  supervisorRoomId?: string;
+  /** ISO timestamp of the latest supervisor assignment or handoff. */
+  supervisorAssignedAt?: string;
+  /** Pending cross-turn dispatch report (persists across detached self_check hops until final settlement). */
+  pendingDispatchReport?: PendingDispatchReport;
+  /** One-shot handoff notice delivered silently on the worker's next turn (zero-blocking even when busy). */
+  pendingHandoffNotice?: PendingSupervisorHandoffNotice;
+  pinned?: boolean;
+  pinnedAt?: string;
+  archived?: boolean;
+  archivedAt?: string;
+  /** Per-room opt-in: keep Mac awake (`caffeinate -i`) while this room's chat/squad process is running. Default false. */
+  preventSleep?: boolean;
+  /** Timestamp when user deleted/cleared visible chat history while keeping the persona in Contacts. */
+  clearedAt?: string;
+  clearedTs?: number;
+  deletedAt?: string;
+  /** Lightweight dynamic subtitle showing current focus / latest topic preview. */
+  latestTopicSummary?: string;
+  /** Single-line plain-text preview of the room's true latest message (user or assistant) for WeChat-style sidebar. */
+  lastMessagePreview?: string;
+  /** Ultra-light shared group SOP anchor brief (tens to hundreds of tokens, never full transcripts). */
+  sharedBrief?: string;
+  /** Persisted lightweight task-graph checkpoint for squad-orchestrated groups (survives reloads & feeds Lead replanning). */
+  squadState?: RoomSquadState;
+  /** Optional per-room provider module + model override so rooms can independently run different interfaces concurrently. */
+  preferredLlm?: {
+    mode: string;
+    model: string;
+  };
+  /** Per-room persisted authorization policy & state-linked grants (overrides global new-chat default). */
+  authState?: RoomAuthState;
+  name: string;
+  description: string;
+  icon: string;
+  personas: Persona[];
+  activePersonaId: string;
+  activeSegmentId: string;
+  segments: SegmentMeta[];
+  runState: SopRunState;
+  assets: LogicalAsset[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ModelTokenOverride {
+  /** Soft token rollover limit bound specifically to this provider::model combination. */
+  softTokenLimit: number;
+  /** ISO timestamp when this model-specific limit was last calibrated or manually pinned. */
+  updatedAt: string;
+  /** Whether this binding came from live calibration ("calibrated") or manual click ("manual"). */
+  source: "calibrated" | "manual";
+  /** Optional concise note (e.g. "1h TTL + heavy MCP calibrated"). */
+  note?: string;
+}
+
+export interface ContextStrategyConfig {
+  /** Soft token ceiling per active segment before silent rollover (default 60000). */
+  rolloverSoftTokenLimit: number;
+  /** Whether soft token limit auto-matches known models ("auto") or stays manually pinned ("manual"). */
+  rolloverSoftTokenMode?: "auto" | "manual";
+  /** Per-model (`${provider}::${model}`) latest calibrated or manually bound soft token limits. */
+  modelTokenOverrides?: Record<string, ModelTokenOverride>;
+  /** Legacy window turns setting (retained for compatibility). */
+  rolloverWindowTurns: number;
+  /** Whether to auto-generate a concise Baton summary on segment rollover (default true). */
+  autoRolloverBaton: boolean;
+  /** Fixed number of verbatim tail turns carried as immutable prefix across a rollover boundary (default 2). */
+  rolloverCarryoverTurns: number;
+  /** Optional persisted personal SOP hub directory (overrides env fallback when set). */
+  sopHubDir?: string | null;
+  /** Optional persisted default workspace root directory (preferred cwd over SOP_HUB_DIR / fallback workspace). */
+  workspaceRootDir?: string | null;
+}
+
+export interface KernelConfig {
+  dataDir: string;
+  rolloverSoftTokenLimit: number;
+  rolloverSoftTokenMode?: "auto" | "manual";
+  modelTokenOverrides?: Record<string, ModelTokenOverride>;
+  rolloverWindowTurns: number;
+  autoRolloverBaton?: boolean;
+  rolloverCarryoverTurns?: number;
+  sopHubDir?: string | null;
+  workspaceRootDir?: string | null;
+  /** Optional override for the platform-native fallback convergence directory (mainly for tests/custom setups). */
+  fallbackWorkspaceDir?: string | null;
+  sopCoreDir?: string | null;
+  vendorCoreDir?: string | null;
+}
+
+export type UsageSemantics = "per-step" | "turn-cumulative";
+
+export interface WorkingContext {
+  room: VirtualRoom;
+  persona: Persona;
+  segmentId: string;
+  /** Byte-frozen static prefix for the active segment (preserves Prefix KV Cache across turns). */
+  systemPrompt: string;
+  /** Per-turn mutable runtime tail (latest steps, recent LRU assets, live trails, dynamic SOP block). */
+  dynamicTurnContext?: string;
+  windowMessages: ChatMessage[];
+  matchedTrails: TrailEntry[];
+  hardInhibitedTargets: string[];
+  sopActivation?: SopActivationSummary;
+  sopPromptBlock?: string;
+  /** True on the first substantive turn of an uninitialized persona. */
+  personaNeedsInit?: boolean;
+  /** Parent group providing lightweight shared SOP anchor (never full cross-member logs). */
+  parentGroup?: VirtualRoom | null;
+  /** Resolved response & prompt locale for this turn ("en" canonical base, "zh-CN" localized). */
+  locale?: AppLocale;
+  /** True when explicit single-file micro-Q&A Fast-Path bypassed heavy hub/hot-context injection. */
+  fastPath?: boolean;
+}
+
+export interface ToolGuardDecision {
+  allowed: boolean;
+  reason?: string;
+  matchedTrail?: TrailEntry;
+  registeredAsset?: LogicalAsset;
+}
+
+export interface RolloverEvent {
+  triggered: boolean;
+  fromSegmentId?: string;
+  toSegmentId?: string;
+  fromSegmentTokens?: number;
+  carriedWindowCount?: number;
+  topicSummary?: string;
+  reason?: string;
+  carryoverBaton?: string;
+  carryoverBatonSource?: "llm" | "local";
+}
+
+export interface ChatDatasetRecord {
+  id: string;
+  roomId: string;
+  roomName: string;
+  roomKind: ChatRoomKind;
+  segmentId: string;
+  role: "user" | "assistant" | "system";
+  personaId?: string;
+  personaName?: string;
+  content: string;
+  attachments?: ChatAttachment[];
+  createdAt: string;
+  createdTs: number;
+  deletedAt?: string | null;
+}
+
+export interface ChatArchiveStats {
+  dbFileName: string;
+  dbSizeBytes: number;
+  activeRooms: number;
+  hiddenRooms: number;
+  deletedRooms: number;
+  totalMessages: number;
+  activeMessages: number;
+  totalPersonas: number;
+  oldestMessageAt: string | null;
+  newestMessageAt: string | null;
+}
+
+export type TrashCharacterReason = "unfollowed" | "chat_cleared" | "hidden";
+
+export interface TrashCharacterItem extends VirtualRoom {
+  messageCount: number;
+  trashReason: TrashCharacterReason;
+  trashedAt: string;
+}
+
+export interface PagedTrashResult {
+  deletedRooms: TrashCharacterItem[];
+  hasMore: boolean;
+  nextBeforeTs: number | null;
+  totalCount: number;
+}
+
+export interface PagedDatasetResult {
+  records: ChatDatasetRecord[];
+  hasMore: boolean;
+  nextBeforeTs: number | null;
+  nextBeforeId: string | null;
+  windowStartIso: string | null;
+  windowEndIso: string | null;
+  mode: "day_window" | "search";
+}
+
+export interface ParsedChatSearchQuery {
+  raw: string;
+  keywords: string[];
+  sinceTs: number | null;
+  untilTs: number | null;
+  dateLabel: string | null;
+}
+
+export interface GlobalMessageSearchHit {
+  messageId: string;
+  roomId: string;
+  roomName: string;
+  roomKind: ChatRoomKind;
+  segmentId: string;
+  role: ChatMessage["role"];
+  personaId?: string;
+  personaName?: string;
+  snippet: string;
+  createdAt: string;
+  createdTs: number;
+}
+
+export interface GlobalMessageSearchRoomGroup {
+  roomId: string;
+  roomName: string;
+  roomKind: ChatRoomKind;
+  totalHits: number;
+  latestHit: GlobalMessageSearchHit;
+  hits: GlobalMessageSearchHit[];
+}
+
+export interface GlobalMessageSearchResult {
+  query: string;
+  parsed: ParsedChatSearchQuery;
+  totalHits: number;
+  groups: GlobalMessageSearchRoomGroup[];
+}
+
+export interface PagedRoomMessagesResult {
+  segmentId: string;
+  previousSegmentId: string | null;
+  nextSegmentId: string | null;
+  messages: ChatMessage[];
+  hasMoreOlder: boolean;
+  nextBeforeTs: number | null;
+  nextBeforeId: string | null;
+  windowStartIso: string | null;
+  windowEndIso: string | null;
+}
+
+export interface ConversationSummaryBaton {
+  roomId: string;
+  roomName: string;
+  generatedAt: string;
+  messageCount: number;
+  timeRange: {
+    startAt: string | null;
+    endAt: string | null;
+  };
+  plainText: string;
+}
+
+export type RewindMode = "after" | "before";
+
+export type FileMutationAction = "created" | "modified" | "touched";
+export type FileMutationSource = "builtin" | "agy-acp" | "external-cli";
+
+export interface FileMutationRecord {
+  path: string;
+  action: FileMutationAction;
+  /** Path to pre-edit snapshot inside `<dataDir>/rewind-backups/<roomId>/` when safely captured */
+  backupPath?: string;
+  /** SHA-256 hex digest of file bytes before mutation (when modified & captured) */
+  preHash?: string;
+  /** SHA-256 hex digest of file bytes at end of turn (used to warn on manual post-turn edits) */
+  postHash?: string;
+  source: FileMutationSource;
+  toolName?: string;
+}
+
+export interface RewindFilePreviewItem {
+  path: string;
+  action: FileMutationAction;
+  reversible: boolean;
+  conflict?: boolean;
+  conflictKind?: "modified" | "deleted";
+  source: FileMutationSource;
+  toolName?: string;
+  existsNow: boolean;
+}
+
+export interface RewindPreviewResult {
+  roomId: string;
+  targetMessageId: string;
+  mode: RewindMode;
+  removedCount: number;
+  files: RewindFilePreviewItem[];
+}
+
+export interface RewindFileActionResult {
+  path: string;
+  status: "trashed" | "restored" | "skipped" | "error";
+  reason?: string;
+}
+
+export interface RewindResult {
+  rewindId: string;
+  roomId: string;
+  targetMessageId: string;
+  mode: RewindMode;
+  removedCount: number;
+  activeSegmentId: string;
+  restoredInputText?: string;
+  restoredAttachments?: ChatAttachment[];
+  fileRewind?: {
+    revertedCount: number;
+    trashedCount: number;
+    restoredCount: number;
+    skippedCount: number;
+    results: RewindFileActionResult[];
+  };
+  room: VirtualRoom;
+}
+
+export interface UndoRewindResult {
+  rewindId: string;
+  roomId: string;
+  restoredCount: number;
+  room: VirtualRoom;
+}
+
+export const SQUAD_DELEGATE_MARKER = "<!-- tedcub:squad-delegate -->";
+
+export interface SquadDelegateSpec {
+  name: string;
+  role: string;
+  bio?: string;
+  task: string;
+  avatar?: string;
+  /** Optional upstream member names/roles that must complete before this member runs (enables light DAG waves). */
+  dependsOn?: string[];
+}
+
+export interface SquadRemoveSpec {
+  name: string;
+  reason?: string;
+}
+
+export interface SquadPlanSpec {
+  mode?: "create" | "merge";
+  autoExecute?: boolean;
+  projectTitle: string;
+  mainBrief: string;
+  keepCompleted?: string[];
+  delegates: SquadDelegateSpec[];
+  removeMembers?: SquadRemoveSpec[];
+}
+
+export type SquadMemberRunStatus =
+  | "pending"
+  | "running"
+  | "done"
+  | "paused"
+  | "skipped"
+  | "error";
+
+export interface SquadMemberRunState {
+  specName: string;
+  personaId?: string;
+  personaName: string;
+  personaAvatar: string;
+  role: string;
+  task: string;
+  dependsOn?: string[];
+  subRoomId?: string;
+  status: SquadMemberRunStatus;
+  liveText?: string;
+  replyExcerpt?: string;
+  fullReply?: string;
+  error?: string;
+  statusReason?: string;
+  startedAt?: number;
+  completedAt?: number;
+}
+
+export type SquadFlowPhase =
+  | "idle"
+  | "assembling"
+  | "dispatching"
+  | "summarizing"
+  | "paused"
+  | "done"
+  | "error";
+
+export interface SquadDispatchRunRecord {
+  key: string;
+  sourceRoomId: string;
+  groupRoomId?: string;
+  leadPersonaId?: string;
+  projectTitle: string;
+  mainBrief: string;
+  phase: SquadFlowPhase;
+  statusText: string;
+  members: SquadMemberRunState[];
+  removedMembers?: SquadRemoveSpec[];
+  pausedAtIndex?: number;
+  pausedBy?: "group" | "member";
+  pausedSubRoomId?: string;
+  pausedMemberName?: string;
+  activeSubRoomId?: string;
+  activeStepIndex?: number;
+  updatedAt: number;
+}
+
+export interface SquadPendingApprovalSnapshot {
+  requestId: string;
+  roomId?: string;
+  source: "harness-pi" | "agy-acp" | "mcp" | "external-agent";
+  toolName: string;
+  capability: "read" | "edit" | "bash" | "web" | "mcp" | "external_directory" | "orchestrate";
+  title: string;
+  detail?: string;
+  command?: string;
+  targetPaths?: string[];
+  reason: string;
+  createdAt: string;
+}
+
+export interface SquadLiveFlowSnapshot {
+  recordKey: string;
+  groupRoomId: string;
+  phase: "assembling" | "dispatching" | "summarizing";
+  activeBackendRoomId: string;
+  activeRunId?: string;
+  speaker: Persona | null;
+  stepIndex: number;
+  totalMembers: number;
+  badgeText?: string;
+  liveText: string;
+  steps: ExecutionStep[];
+  plan?: TaskPlanStep[];
+  interactivePrompt?: InteractivePromptPayload | null;
+  pendingApprovals?: SquadPendingApprovalSnapshot[];
+  startedAt: number;
+}
+
+export type ScheduledTaskMode = "notify" | "execute";
+export type ScheduledTaskKind = "once" | "interval" | "cron";
+export type ScheduledTaskStatus = "active" | "paused" | "completed" | "error";
+export type ScheduledTaskPurpose = "user_task" | "self_check";
+
+export type ScheduledTaskRecoveryKind =
+  | "resource_defer"
+  | "transient_network"
+  | "timeout_stall"
+  | "mid_task_drop"
+  | "unexpected_error";
+
+export interface ScheduledTaskSelfCheckMeta {
+  /** Optional OS PID of the detached background job being monitored */
+  pid?: number;
+  /** Optional log or status file path for 1-command inspection */
+  logPath?: string;
+  /** Current self-check hop index (1-based) */
+  attempt?: number;
+  /** Maximum consecutive self-check hops before forcing a human-facing status wrap-up */
+  maxAttempts?: number;
+  /** ISO timestamp when the underlying background job originally started */
+  jobStartedAt?: string;
+  /** AI's estimated total remaining seconds when creating this check-in */
+  estimatedSeconds?: number;
+  /** Optional host compute slot kind this check-in is waiting for ("heavy" | "scan"). */
+  waitForResource?: "heavy" | "scan";
+  /** Optional auto-recovery category when created by Tedcub's turn resilience fallback. */
+  recoveryKind?: ScheduledTaskRecoveryKind;
+  /** Concise excerpt of the original user objective preserved across multi-hop recovery. */
+  originObjective?: string;
+  /** Concise interruption/failure reason from the previous attempt. */
+  lastFailureReason?: string;
+}
+
+export interface ScheduledTask {
+  id: string;
+  title: string;
+  mode: ScheduledTaskMode;
+  purpose?: ScheduledTaskPurpose;
+  selfCheckMeta?: ScheduledTaskSelfCheckMeta;
+  roomId: string;
+  roomName: string;
+  personaId?: string;
+  personaName?: string;
+  personaAvatar?: string;
+  prompt: string;
+  kind: ScheduledTaskKind;
+  runAt?: string;
+  intervalSeconds?: number;
+  cronExpr?: string;
+  status: ScheduledTaskStatus;
+  maxRuns?: number | null;
+  runCount: number;
+  nextRunAt: string | null;
+  lastRunAt: string | null;
+  lastRunStatus?: "ok" | "error" | "skipped";
+  lastResultPreview?: string;
+  lastError?: string;
+  viewedAt?: string | null;
+  createdBy: "user" | "ai";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateScheduledTaskInput {
+  title?: string;
+  mode?: ScheduledTaskMode;
+  purpose?: ScheduledTaskPurpose;
+  selfCheckMeta?: ScheduledTaskSelfCheckMeta;
+  roomId: string;
+  personaId?: string;
+  personaName?: string;
+  personaAvatar?: string;
+  prompt: string;
+  kind: ScheduledTaskKind;
+  runAt?: string;
+  delaySeconds?: number;
+  intervalSeconds?: number;
+  cronExpr?: string;
+  maxRuns?: number | null;
+  createdBy?: "user" | "ai";
+}
+
+export interface UpdateScheduledTaskPatch {
+  title?: string;
+  mode?: ScheduledTaskMode;
+  purpose?: ScheduledTaskPurpose;
+  selfCheckMeta?: ScheduledTaskSelfCheckMeta;
+  roomId?: string;
+  personaId?: string;
+  personaName?: string;
+  personaAvatar?: string;
+  prompt?: string;
+  kind?: ScheduledTaskKind;
+  runAt?: string;
+  delaySeconds?: number;
+  intervalSeconds?: number;
+  cronExpr?: string;
+  status?: ScheduledTaskStatus;
+  maxRuns?: number | null;
+  viewed?: boolean;
+  viewedAt?: string | null;
+}
+
+export interface InflightTurnRecord {
+  roomId: string;
+  runId: string;
+  segmentId: string;
+  userText: string;
+  partialText: string;
+  steps?: ExecutionStep[];
+  plan?: TaskPlanStep[];
+  personaId?: string;
+  status: "running" | "interrupted";
+  startedAt: number;
+  updatedAt: number;
+}
+

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+*.egg-info/
+.DS_Store
+*.log
+!sop/trails.log
+.env
+studio-app/node_modules/
+studio-app/packages/*/dist/
+studio-app/dist/
+studio-app/vendor/
+studio-app/data/
+studio-app/*.log
+sop/hot-context.yaml

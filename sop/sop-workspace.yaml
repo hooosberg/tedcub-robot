@@ -1,0 +1,18 @@
+workspace_version: "0.3"
+name: "tedcub-robotics-sandbox"
+trails_file: "../runs/tedcub-data/trails.log"
+runs_dir: "../runs/tedcub-data/runs"
+masters:
+  - "masters/so101_arm.master.sop.md"
+  - "masters/diff_rover_arm.master.sop.md"
+  - "masters/scout_lift_arm.master.sop.md"
+  - "masters/bionic_quadruped.master.sop.md"
+  - "robotics_master.sop.md"
+registry:
+  "sop://embodied-reflex-core": "core/embodied_reflex.sop.md"
+  "sop://diff-rover-arm": "robots/diff_rover_arm.sop.md"
+  "sop://so101-arm": "robots/so101_arm.sop.md"
+  "sop://scout-lift-arm": "robots/scout_lift_arm.sop.md"
+  "sop://bionic-quadruped": "robots/bionic_quadruped.sop.md"
+mounts:
+  robotics_sop: "."

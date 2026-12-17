@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 466" width="1040" height="466">
+<defs>
+  <style>
+    .bg { fill: #0f172a; }
+    .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .title { font: 700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #94a3b8; }
+    .sec { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+    .val { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .delta { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #34d399; }
+    .foot { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #64748b; }
+  </style>
+</defs>
+<rect width="1040" height="466" rx="14" class="bg"/>
+<rect x="28" y="22" width="984" height="4" rx="2" fill="#38bdf8"/>
+<text x="28" y="56" class="title">Fig 1 · M2 Live SOP A/B Evaluation (Unknown Cluttered Bedroom, noisy_home, 5 Seeds)</text>
+<text x="28" y="78" class="sub">Zero-training SOP.md v0.3 sparse activation vs. Cold (No-SOP) baseline under strict 1mm MuJoCo verifier</text>
+<rect x="28" y="92" width="14" height="14" rx="3" fill="#f87171"/>
+<text x="48" y="104" class="lbl">Cold (No-SOP Baseline)</text>
+<rect x="220" y="92" width="14" height="14" rx="3" fill="#34d399"/>
+<text x="240" y="104" class="lbl">Warm (SOP.md + Trails Active)</text>
+<rect x="28" y="118" width="312" height="146" rx="10" class="card"/>
+<text x="44" y="144" class="sec">Strict Pass Rate</text>
+<text x="324" y="144" text-anchor="end" class="delta">+66.7%</text>
+<text x="44" y="174" class="lbl">Cold</text>
+<rect x="88" y="162" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="88" y="162" width="104.4" height="18" rx="4" fill="#f87171"/>
+<text x="326" y="176" text-anchor="end" class="val">60%</text>
+<text x="44" y="212" class="lbl">Warm</text>
+<rect x="88" y="200" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="88" y="200" width="174.0" height="18" rx="4" fill="#34d399"/>
+<text x="326" y="214" text-anchor="end" class="val">100%</text>
+<text x="44" y="246" class="foot">scout_lift_arm @ home_bedroom (seeds 0..4)</text>
+<rect x="364" y="118" width="312" height="146" rx="10" class="card"/>
+<text x="380" y="144" class="sec">Avg Steps / Ep</text>
+<text x="660" y="144" text-anchor="end" class="delta">-61.3%</text>
+<text x="380" y="174" class="lbl">Cold</text>
+<rect x="424" y="162" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="424" y="162" width="154.1" height="18" rx="4" fill="#f87171"/>
+<text x="662" y="176" text-anchor="end" class="val">24.8</text>
+<text x="380" y="212" class="lbl">Warm</text>
+<rect x="424" y="200" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="424" y="200" width="59.7" height="18" rx="4" fill="#34d399"/>
+<text x="662" y="214" text-anchor="end" class="val">9.6</text>
+<text x="380" y="246" class="foot">scout_lift_arm @ home_bedroom (seeds 0..4)</text>
+<rect x="700" y="118" width="312" height="146" rx="10" class="card"/>
+<text x="716" y="144" class="sec">Tool Failure Rate</text>
+<text x="996" y="144" text-anchor="end" class="delta">-88.0%</text>
+<text x="716" y="174" class="lbl">Cold</text>
+<rect x="760" y="162" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="760" y="162" width="150.8" height="18" rx="4" fill="#f87171"/>
+<text x="998" y="176" text-anchor="end" class="val">34.7%</text>
+<text x="716" y="212" class="lbl">Warm</text>
+<rect x="760" y="200" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="760" y="200" width="18.1" height="18" rx="4" fill="#34d399"/>
+<text x="998" y="214" text-anchor="end" class="val">4.2%</text>
+<text x="716" y="246" class="foot">scout_lift_arm @ home_bedroom (seeds 0..4)</text>
+<rect x="28" y="282" width="312" height="146" rx="10" class="card"/>
+<text x="44" y="308" class="sec">Chassis Collisions</text>
+<text x="324" y="308" text-anchor="end" class="delta">-100%</text>
+<text x="44" y="338" class="lbl">Cold</text>
+<rect x="88" y="326" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="88" y="326" width="145.0" height="18" rx="4" fill="#f87171"/>
+<text x="326" y="340" text-anchor="end" class="val">1.0</text>
+<text x="44" y="376" class="lbl">Warm</text>
+<rect x="88" y="364" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="88" y="364" width="2.0" height="18" rx="4" fill="#34d399"/>
+<text x="326" y="378" text-anchor="end" class="val">0.0</text>
+<text x="44" y="410" class="foot">Drops/ep: 0.6 -&gt; 0.2 (-66.7%)</text>
+<rect x="364" y="282" width="312" height="146" rx="10" class="card"/>
+<text x="380" y="308" class="sec">End-to-End Time (s)</text>
+<text x="660" y="308" text-anchor="end" class="delta">-57.3%</text>
+<text x="380" y="338" class="lbl">Cold</text>
+<rect x="424" y="326" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="424" y="326" width="154.8" height="18" rx="4" fill="#f87171"/>
+<text x="662" y="340" text-anchor="end" class="val">151.2s</text>
+<text x="380" y="376" class="lbl">Warm</text>
+<rect x="424" y="364" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="424" y="364" width="66.1" height="18" rx="4" fill="#34d399"/>
+<text x="662" y="378" text-anchor="end" class="val">64.6s</text>
+<text x="380" y="410" class="foot">scout_lift_arm @ home_bedroom (seeds 0..4)</text>
+<rect x="700" y="282" width="312" height="146" rx="10" class="card"/>
+<text x="716" y="308" class="sec">Est. Cost / Ep ($)</text>
+<text x="996" y="308" text-anchor="end" class="delta">-52.3%</text>
+<text x="716" y="338" class="lbl">Cold</text>
+<rect x="760" y="326" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="760" y="326" width="147.9" height="18" rx="4" fill="#f87171"/>
+<text x="998" y="340" text-anchor="end" class="val">$0.0553</text>
+<text x="716" y="376" class="lbl">Warm</text>
+<rect x="760" y="364" width="174" height="18" rx="4" fill="#0f172a"/>
+<rect x="760" y="364" width="70.6" height="18" rx="4" fill="#34d399"/>
+<text x="998" y="378" text-anchor="end" class="val">$0.0264</text>
+<text x="716" y="410" class="foot">Completed traces: 4/5 Cold, 5/5 Warm</text>
+<text x="28" y="452" class="foot">Source: runs/benchmarks/sop_ab_home_bedroom_20261218_023721.json · Input tokens (completed): 78,763 -&gt; 47,237 (-40.0%) · 0 protocol errors</text>
+</svg>

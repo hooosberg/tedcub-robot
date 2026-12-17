@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" width="1040" height="390">
+<defs>
+  <style>
+    .bg { fill: #0f172a; }
+    .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .title { font: 700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #94a3b8; }
+    .sec { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+    .val { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .delta { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #34d399; }
+    .foot { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #64748b; }
+  </style>
+</defs>
+<rect width="1040" height="390" rx="14" class="bg"/>
+<rect x="28" y="22" width="984" height="4" rx="2" fill="#38bdf8"/>
+<text x="28" y="56" class="title">Fig 2 · M3 Fair Cross-Brain &amp; Cost-Latency Stack Comparison (home_bedroom, noisy_home)</text>
+<text x="28" y="78" class="sub">Shared scout_lift_arm.sop.md + strict 1mm verifier · Native Gemini Robotics-ER uses dynamic thinking_level + Tier-3 caching</text>
+<rect x="28" y="94" width="12" height="12" rx="3" fill="#f87171"/>
+<text x="46" y="105" class="lbl">CLI Cold (No-SOP)</text>
+<rect x="268" y="94" width="12" height="12" rx="3" fill="#34d399"/>
+<text x="286" y="105" class="lbl">CLI Warm (+SOP)</text>
+<rect x="508" y="94" width="12" height="12" rx="3" fill="#38bdf8"/>
+<text x="526" y="105" class="lbl">Gemini Robotics-ER Native (+SOP)</text>
+<rect x="28" y="122" width="232" height="232" rx="10" class="card"/>
+<text x="42" y="148" class="sec">Strict Pass Rate (%)</text>
+<rect x="56" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="56" y="240.0" width="42" height="78.0" rx="5" fill="#f87171"/>
+<text x="77" y="234.0" text-anchor="middle" class="val">60%</text>
+<text x="77" y="336" text-anchor="middle" class="foot">Cold</text>
+<rect x="120" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="120" y="188.0" width="42" height="130.0" rx="5" fill="#34d399"/>
+<text x="141" y="182.0" text-anchor="middle" class="val">100%</text>
+<text x="141" y="336" text-anchor="middle" class="foot">Warm</text>
+<rect x="184" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="184" y="214.0" width="42" height="104.0" rx="5" fill="#38bdf8"/>
+<text x="205" y="208.0" text-anchor="middle" class="val">80%</text>
+<text x="205" y="336" text-anchor="middle" class="foot">ER-2</text>
+<rect x="278" y="122" width="232" height="232" rx="10" class="card"/>
+<text x="292" y="148" class="sec">Est. Cost / Episode ($)</text>
+<rect x="306" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="306" y="207.5" width="42" height="110.5" rx="5" fill="#f87171"/>
+<text x="327" y="201.5" text-anchor="middle" class="val">$0.0553</text>
+<text x="327" y="336" text-anchor="middle" class="foot">Cold</text>
+<rect x="370" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="370" y="265.2" width="42" height="52.8" rx="5" fill="#34d399"/>
+<text x="391" y="259.2" text-anchor="middle" class="val">$0.0264</text>
+<text x="391" y="336" text-anchor="middle" class="foot">Warm</text>
+<rect x="434" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="434" y="250.5" width="42" height="67.5" rx="5" fill="#38bdf8"/>
+<text x="455" y="244.5" text-anchor="middle" class="val">$0.0338</text>
+<text x="455" y="336" text-anchor="middle" class="foot">ER-2</text>
+<rect x="528" y="122" width="232" height="232" rx="10" class="card"/>
+<text x="542" y="148" class="sec">Context Cache Hit (%)</text>
+<rect x="556" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="556" y="204.0" width="42" height="114.0" rx="5" fill="#f87171"/>
+<text x="577" y="198.0" text-anchor="middle" class="val">87.7%</text>
+<text x="577" y="336" text-anchor="middle" class="foot">Cold</text>
+<rect x="620" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="620" y="213.2" width="42" height="104.8" rx="5" fill="#34d399"/>
+<text x="641" y="207.2" text-anchor="middle" class="val">80.6%</text>
+<text x="641" y="336" text-anchor="middle" class="foot">Warm</text>
+<rect x="684" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="684" y="212.8" width="42" height="105.2" rx="5" fill="#38bdf8"/>
+<text x="705" y="206.8" text-anchor="middle" class="val">80.9%</text>
+<text x="705" y="336" text-anchor="middle" class="foot">ER-2</text>
+<rect x="778" y="122" width="232" height="232" rx="10" class="card"/>
+<text x="792" y="148" class="sec">Safety: Collisions + Drops / Ep</text>
+<rect x="806" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="806" y="202.4" width="42" height="115.6" rx="5" fill="#f87171"/>
+<text x="827" y="196.4" text-anchor="middle" class="val">1.6</text>
+<text x="827" y="336" text-anchor="middle" class="foot">Cold</text>
+<rect x="870" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="870" y="303.6" width="42" height="14.4" rx="5" fill="#34d399"/>
+<text x="891" y="297.6" text-anchor="middle" class="val">0.2</text>
+<text x="891" y="336" text-anchor="middle" class="foot">Warm</text>
+<rect x="934" y="188" width="42" height="130.0" rx="5" fill="#0f172a"/>
+<rect x="934" y="316.0" width="42" height="2.0" rx="5" fill="#38bdf8"/>
+<text x="955" y="310.0" text-anchor="middle" class="val">0.0</text>
+<text x="955" y="336" text-anchor="middle" class="foot">ER-2</text>
+<text x="28" y="376" class="foot">Source: brain_comparison_20261218_052516.json · Gemini Robotics-ER Native: 0.0 collisions, 0.0 drops, 80.9% cache hit (4/5 valid; all 5 seeds passed across v0.7.x)</text>
+</svg>

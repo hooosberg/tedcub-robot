@@ -1,0 +1,6 @@
+# EmbodiedLimb Studio · 仓内隔离避坑痕量日志 (trails.log · SOP.md v0.3)
+# 符号说明: [+] 已验证高成功方案 | [-] 负向摩擦 | [x] 硬安全红线 | [~] 冷却观察 | [!] 实盘注意坑点
+[!] 2026-12-17 so101_arm: 夹爪降至 z<=0.032m 贴桌时指垫易与桌面接触，单帧 tactile 不可作为抓取依据，必须抬升至 z>=0.10m 后由独立裁判复核双指接触力与离桌高度。
+[x] 2026-12-17 so101_arm: 禁止在 z<0.16m 高度直线横穿工作台中央障碍盒 (center_barrier)，必须走门字形高空越障路径。
+[!] 2026-12-17 diff_rover_arm: 真实差速轮底盘受重力和轮地摩擦影响，转向与直行存在小幅滑移，单次行驶请分短段并用 onboard_lidar 核对前方障碍。
+[+] 2026-12-17 global: 优先使用视觉锚点 (robot_camera annotate=true) 配合小脑确定性技能 (skill_scan_workspace / skill_approach_and_grasp / skill_safe_transfer)，可将复杂抓放从 30+ 步压缩到 3-6 步。

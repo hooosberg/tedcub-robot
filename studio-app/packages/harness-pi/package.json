@@ -1,0 +1,14 @@
+{
+  "name": "@chat-sop/harness-pi",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chat-sop/sop-kernel": "*",
+    "@chat-sop/harness-auth": "*",
+    "@chat-sop/provider-plugins": "*"
+  }
+}

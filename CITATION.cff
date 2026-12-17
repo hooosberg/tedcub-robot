@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Tedcub Robot: Zero-Training Lifelong SOP.md Memory, Deterministic Cerebellum, and Anti-Cheating Governance for Embodied Agents in Real-Physics MuJoCo"
+message: "If you use Tedcub Robot, Tedcub Robot Bench, or the SOP.md embodied memory protocol in your research or engineering work, please cite this repository."
+type: software
+authors:
+  - name: "Tedcub Robot Contributors"
+version: "0.8.1"
+date-released: "2026-12-18"
+license: Apache-2.0
+repository-code: "https://github.com/hooosberg/tedcub-robot"
+url: "https://github.com/hooosberg/tedcub-robot"
+keywords:
+  - embodied-ai
+  - robotics
+  - mujoco
+  - gemini-robotics
+  - lifelong-memory
+  - sop-md
+  - agent-harness
+  - anti-poisoning
+abstract: >-
+  Tedcub Robot is a self-contained real-physics MuJoCo workbench and embodied
+  agent harness combining multi-morphology simulation (6-DOF tabletop arm,
+  2-wheel mobile manipulator, 4-wheel torso-lift manipulator, 12-DOF biomimetic
+  quadruped), strict blind-box perception, an independent 1mm full-envelope
+  physical verifier, deterministic cerebellum skills with spinal reflexes,
+  zero-training cross-session SOP.md v0.3 lifelong memory with a 6-rule
+  anti-poisoning gate, and native Google Gemini Robotics-ER cost-latency
+  optimizations.

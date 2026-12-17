@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tedcub Robot · 机器人控制聊天台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left Rail: Isolated Robot Chat Sessions -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">Tedcub Robot</div>
+          <div class="brand-sub">独立具身机器人控制与仿真工作台</div>
+        </div>
+      </div>
+
+      <div class="new-room-actions">
+        <button class="btn-primary" id="btn-new-arm">+ 新建 6轴臂对话</button>
+        <button class="btn-secondary" id="btn-new-rover">+ 新建 差速车对话</button>
+      </div>
+
+      <div class="rail-section-label">机器人会话</div>
+      <div class="room-list" id="room-list"></div>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="conn-pill">
+          <span class="dot live"></span>
+          <span id="conn-text">MuJoCo 真物理在线</span>
+        </div>
+        <button class="btn-ghost" id="btn-api-settings">API / Ollama 设置</button>
+      </div>
+    </aside>
+
+    <!-- Center Stage: Custom Robot Chat Stream -->
+    <main class="chat-stage">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <h1 id="room-title">加载中...</h1>
+          <span class="badge" id="obs-badge">obs: --</span>
+        </div>
+        <div class="chat-header-controls">
+          <select id="select-robot" title="切换真实物理机体"></select>
+          <select id="select-scene" title="切换物理实验场景"></select>
+          <select id="select-brain" title="切换控制大脑"></select>
+        </div>
+      </header>
+
+      <section class="messages-scroll" id="messages-scroll">
+        <div class="messages-list" id="messages-list"></div>
+        <div class="live-turn-box hidden" id="live-turn-box">
+          <div class="live-turn-head">
+            <span class="spinner"></span>
+            <span id="live-turn-status">机器人正在思考与执行物理动作...</span>
+          </div>
+          <div class="live-turn-steps" id="live-turn-steps"></div>
+          <div class="live-turn-text" id="live-turn-text"></div>
+        </div>
+      </section>
+
+      <!-- Native Bottom Andon Cord Confirmation Card (Zero Top Banners) -->
+      <section class="andon-tray hidden" id="andon-tray">
+        <div class="andon-head">
+          <span class="andon-tag" id="andon-domain">安灯停线</span>
+          <span class="andon-reason" id="andon-reason"></span>
+        </div>
+        <div class="andon-options" id="andon-options"></div>
+      </section>
+
+      <!-- Composer: Always editable for mid-turn Steer -->
+      <footer class="composer-wrap">
+        <div class="quick-chips" id="quick-chips"></div>
+        <div class="composer-box">
+          <textarea
+            id="chat-input"
+            rows="2"
+            placeholder="直接下达物理任务（运行中也可随时打字插话纠偏，Enter 发送，Shift+Enter 换行）..."
+          ></textarea>
+          <button class="btn-send" id="btn-send">发送</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Right Pane Host: Live Cameras + Telemetry + SOP Memory -->
+    <aside class="right-pane">
+      <div class="pane-tabs">
+        <button class="pane-tab active" data-tab="viewport">实时视窗</button>
+        <button class="pane-tab" data-tab="telemetry">本体遥测</button>
+        <button class="pane-tab" data-tab="sop">SOP 记忆</button>
+      </div>
+
+      <!-- Tab 1: Multi-Camera Real-Time Viewport -->
+      <div class="pane-body active" id="tab-viewport">
+        <div class="viewport-card">
+          <div class="vp-bar">
+            <span class="vp-label">全局物理场景视角（拖动可旋转）</span>
+            <div class="vp-btn-group">
+              <button class="mini-btn" data-preset="iso">等轴</button>
+              <button class="mini-btn" data-preset="top">俯视</button>
+              <button class="mini-btn" data-preset="side">侧视</button>
+            </div>
+          </div>
+          <div class="vp-img-wrap" id="overview-wrap">
+            <img id="img-overview" alt="全局场景" draggable="false" />
+            <div class="vp-overlay-badge" id="sim-time-badge">t = 0.00s</div>
+          </div>
+        </div>
+
+        <div class="dual-cam-grid">
+          <div class="viewport-card">
+            <div class="vp-bar">
+              <span class="vp-label">第一视角 (机载前置)</span>
+              <label class="toggle-inline">
+                <input type="checkbox" id="chk-annotate" checked /> 锚点
+              </label>
+            </div>
+            <div class="vp-img-wrap small">
+              <img id="img-robot" alt="机载第一视角" draggable="false" />
+            </div>
+          </div>
+          <div class="viewport-card">
+            <div class="vp-bar">
+              <span class="vp-label">腕部抓手视角</span>
+              <span class="vp-micro" id="tactile-pill">触觉: 0N</span>
+            </div>
+            <div class="vp-img-wrap small">
+              <img id="img-wrist" alt="腕部视角" draggable="false" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <button class="btn-outline" id="btn-reset-robot">姿态复位</button>
+          <button class="btn-outline" id="btn-reset-scene">场景重置</button>
+          <button class="btn-danger-outline" id="btn-e-stop">急停锁存</button>
+        </div>
+
+        <div class="replay-box">
+          <div class="vp-bar">
+            <span class="vp-label">动作帧回放时间轴</span>
+            <span class="vp-micro" id="replay-meta">实时模式</span>
+          </div>
+          <div class="replay-controls">
+            <input type="range" id="replay-slider" min="0" max="0" value="0" />
+            <button class="mini-btn" id="btn-replay-live">回实时</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Live Proprioception, Tactile & LiDAR Telemetry -->
+      <div class="pane-body" id="tab-telemetry">
+        <div class="card">
+          <div class="card-title">细胞膜高信噪比感官胶囊 (MembraneFilter)</div>
+          <code class="capsule-code" id="tel-capsule">--</code>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-k">末端坐标 (m)</div>
+            <div class="metric-v" id="tel-ee">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-k">底盘里程计</div>
+            <div class="metric-v" id="tel-base">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-k">夹爪开度 / 持物</div>
+            <div class="metric-v" id="tel-gripper">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-k">预算 / 物理租约</div>
+            <div class="metric-v" id="tel-budget">--</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">双指接触法向力 & 腕部激光测距</div>
+          <div class="tactile-rows" id="tel-tactile"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">真实物理关节实时读数</div>
+          <table class="joint-table">
+            <thead><tr><th>关节</th><th>位置 (rad/m)</th><th>速度</th></tr></thead>
+            <tbody id="tel-joints"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">场景刚体物理实况（仅人类观察台可见，对 AI 隐藏）</div>
+          <div id="tel-objects" class="obj-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Isolated SOP.md Memory, Trails & Checkpoint -->
+      <div class="pane-body" id="tab-sop">
+        <div class="card">
+          <div class="card-title">已稀疏激活的机型 SOP 契约</div>
+          <pre class="sop-pre" id="sop-markdown">--</pre>
+        </div>
+        <div class="card">
+          <div class="card-title">避坑痕量账本 (sop/trails.log)</div>
+          <div class="trails-list" id="sop-trails"></div>
+          <form class="trail-form" id="trail-form">
+            <select id="trail-symbol">
+              <option value="!">[!] 避坑</option>
+              <option value="+">[+] 配方</option>
+              <option value="x">[x] 红线</option>
+              <option value="-">[-] 摩擦</option>
+            </select>
+            <input type="text" id="trail-note" placeholder="手动记录一条实盘经验..." />
+            <button type="submit" class="mini-btn">记录</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-title">本房间任务断点 (run.yaml)</div>
+          <pre class="sop-pre small" id="sop-run">--</pre>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Optional API / Ollama Settings Modal -->
+  <div class="modal-backdrop hidden" id="api-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>自定义 API / Ollama 连接配置</h3>
+        <button class="mini-btn" id="btn-close-modal">关闭</button>
+      </div>
+      <div class="modal-body">
+        <label>OpenAI 兼容 Base URL
+          <input type="text" id="cfg-openai-url" placeholder="https://api.openai.com/v1" />
+        </label>
+        <label>OpenAI 兼容 API Key
+          <input type="password" id="cfg-openai-key" placeholder="sk-...（仅存本进程内存）" />
+        </label>
+        <label>OpenAI 兼容模型名
+          <input type="text" id="cfg-openai-model" placeholder="gpt-4o-mini" />
+        </label>
+        <hr />
+        <label>Ollama Base URL
+          <input type="text" id="cfg-ollama-url" placeholder="http://127.0.0.1:11434/v1" />
+        </label>
+        <label>Ollama 模型名
+          <input type="text" id="cfg-ollama-model" placeholder="qwen2.5:7b" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="btn-save-api">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

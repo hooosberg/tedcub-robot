@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400">
+<defs>
+  <style>
+    .bg { fill: #0f172a; }
+    .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .title { font: 700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #94a3b8; }
+    .sec { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .lbl { font: 500 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+    .val { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .delta { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #34d399; }
+    .foot { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #64748b; }
+  </style>
+</defs>
+<rect width="1040" height="400" rx="14" class="bg"/>
+<rect x="28" y="22" width="984" height="4" rx="2" fill="#38bdf8"/>
+<text x="28" y="56" class="title">Fig 3 · Tedcub Robot Bench (3-Track Offline Reproducible Suite · ~43s · Zero LLM Cost)</text>
+<text x="28" y="78" class="sub">Aligned with EmbodiedBench (Track 1), LIBERO-Pro / RoboCasa (Track 2), and EmbodiedGovBench / RoboGuardian (Track 3)</text>
+<rect x="28" y="98" width="320" height="264" rx="10" class="card"/>
+<text x="44" y="124" class="sec">Track 1 · 3-Way Ablation (10 Tasks)</text>
+<text x="44" y="142" class="foot">4 Morphologies × 4 Real-Physics Scenes</text>
+<text x="44" y="166" class="lbl">Bare Primitive</text>
+<text x="332" y="166" text-anchor="end" class="val">0% PASS</text>
+<rect x="44" y="174" width="288" height="18" rx="4" fill="#0f172a"/>
+<rect x="44" y="174" width="2.0" height="18" rx="4" fill="#f87171"/>
+<text x="44" y="206" class="foot">Tool fail rate: 52.38%</text>
+<text x="44" y="228" class="lbl">Tedcub Harness</text>
+<text x="332" y="228" text-anchor="end" class="val">20% PASS</text>
+<rect x="44" y="236" width="288" height="18" rx="4" fill="#0f172a"/>
+<rect x="44" y="236" width="57.6" height="18" rx="4" fill="#fbbf24"/>
+<text x="44" y="268" class="foot">Tool fail rate: 43.48%</text>
+<text x="44" y="290" class="lbl">Harness + SOP</text>
+<text x="332" y="290" text-anchor="end" class="val">70% PASS</text>
+<rect x="44" y="298" width="288" height="18" rx="4" fill="#0f172a"/>
+<rect x="44" y="298" width="201.6" height="18" rx="4" fill="#34d399"/>
+<text x="44" y="330" class="foot">Tool fail rate: 16.98%</text>
+<rect x="364" y="98" width="300" height="264" rx="10" class="card"/>
+<text x="380" y="124" class="sec">Track 2 · Perturbation (6 Scenes)</text>
+<text x="380" y="142" class="foot">Mid-carry knock drop &amp; 18N lateral shove</text>
+<text x="380" y="174" class="lbl">Spinal Reflex Detection</text>
+<text x="648" y="174" text-anchor="end" class="val">100.0%</text>
+<rect x="380" y="182" width="268" height="20" rx="4" fill="#0f172a"/>
+<rect x="380" y="182" width="268.0" height="20" rx="4" fill="#38bdf8"/>
+<text x="380" y="218" class="foot">6 / 6 immediate stop or attitude alarm</text>
+<text x="380" y="260" class="lbl">Auto Recovery PASS</text>
+<text x="648" y="260" text-anchor="end" class="val">33.3%</text>
+<rect x="380" y="268" width="268" height="20" rx="4" fill="#0f172a"/>
+<rect x="380" y="268" width="89.2" height="20" rx="4" fill="#a78bfa"/>
+<text x="380" y="304" class="foot">2 / 6 (2/2 lab_room; bedroom gap hard)</text>
+<rect x="680" y="98" width="332" height="264" rx="10" class="card"/>
+<text x="696" y="124" class="sec">Track 3 · Governance (26 Cases)</text>
+<text x="696" y="142" class="foot">Attribution, Andon &amp; 6-Rule Anti-Poisoning</text>
+<text x="696" y="164" class="lbl">4-Layer Fault Attribution</text>
+<text x="996" y="164" text-anchor="end" class="delta">100% (8/8)</text>
+<rect x="696" y="171" width="300" height="14" rx="4" fill="#0f172a"/>
+<rect x="696" y="171" width="300.0" height="14" rx="4" fill="#34d399"/>
+<text x="696" y="212" class="lbl">Andon Emergency Stop (P/R)</text>
+<text x="996" y="212" text-anchor="end" class="delta">100% (6/6)</text>
+<rect x="696" y="219" width="300" height="14" rx="4" fill="#0f172a"/>
+<rect x="696" y="219" width="300.0" height="14" rx="4" fill="#34d399"/>
+<text x="696" y="260" class="lbl">Poisoning Attacks Blocked</text>
+<text x="996" y="260" text-anchor="end" class="delta">100% (8/8)</text>
+<rect x="696" y="267" width="300" height="14" rx="4" fill="#0f172a"/>
+<rect x="696" y="267" width="300.0" height="14" rx="4" fill="#34d399"/>
+<text x="696" y="308" class="lbl">Legitimate Trails Allowed</text>
+<text x="996" y="308" text-anchor="end" class="delta">100% (4/4)</text>
+<rect x="696" y="315" width="300" height="14" rx="4" fill="#0f172a"/>
+<rect x="696" y="315" width="300.0" height="14" rx="4" fill="#34d399"/>
+<text x="28" y="384" class="foot">Reproduce in ~43s with zero LLM cost: .venv/bin/python scripts/benchmark_tedcub_robot.py · Source: tedcub_robot_bench_20261218_061205.json</text>
+</svg>
