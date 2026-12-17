@@ -16,7 +16,7 @@
    - Sign in to [zenodo.org](https://zenodo.org) with your GitHub account.
    - Enable the `Tedcub Robot` repository toggle under *GitHub → Zenodo* before (or right when) cutting release `v0.8.1`.
    - Alternatively, upload `docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf` as a Technical Report on Zenodo directly to mint an instant, permanent CERN-backed **DOI**.
-   - Paste the generated DOI into `CITATION.cff` (`doi: ...`) and add the Zenodo DOI badge to `README.md` / `README.en.md`.
+   - Paste the generated DOI into `CITATION.cff` (`doi: ...`) and add the Zenodo DOI badge to `README.md` / `README.zh-CN.md`.
 3. **(Optional, 5 min) HuggingFace Dataset Mirror**:
    - Create a lightweight free dataset repo on HuggingFace containing `runs/benchmarks/*.json` + `docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf`, tagged `robotics`, `mujoco`, `embodied-ai`, `benchmark`, `gemini-robotics`.
 

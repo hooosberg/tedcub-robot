@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Technical Report (v0.8.1)
+    url: https://github.com/hooosberg/tedcub-robot/blob/main/docs/TECHNICAL_REPORT.md
+    about: Full experimental methodology, raw-JSON calibrated tables, and 3-track benchmark specifications
+  - name: SOP.md Protocol Core
+    url: https://github.com/hooosberg/SOP.md
+    about: Upstream plain-text workflow contract and trails.log specification

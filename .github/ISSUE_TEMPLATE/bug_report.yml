@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a physics simulation, HostController bridge, SOP.md memory, or workbench bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Layer / Component
+      options:
+        - "Layer 1: MuJoCo Physics / Verifier / NoiseProfile"
+        - "Layer 2: HostController Bridge / RobotAdapter / Reflexes"
+        - "Layer 3: SOP.md Memory / trails.log / Anti-Poisoning Gate"
+        - "Layer 4: Multi-Brain / Gemini Robotics-ER Adapter"
+        - "Layer 5: Studio Workbench UI / Server"
+        - "Benchmarks / Scripts / CI"
+    validations:
+      required: true
+  - type: dropdown
+    id: robot
+    attributes:
+      label: Robot Morphology (if applicable)
+      options:
+        - "N/A"
+        - "so101_arm"
+        - "diff_rover_arm"
+        - "scout_lift_arm"
+        - "bionic_quadruped"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and include seed/scene/noise profile if reproducible.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS (macOS / Linux), Python version, MuJoCo version, Node.js version (if studio-app)"

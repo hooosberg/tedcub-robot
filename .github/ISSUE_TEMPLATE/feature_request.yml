@@ -1,0 +1,30 @@
+name: Feature / Morphology / Benchmark Proposal
+description: Propose a new robot morphology, scene, real-hardware RobotAdapter, brain adapter, or benchmark track
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposal Area
+      options:
+        - "New Robot Morphology (MuJoCo XML + RobotAdapter + SOP)"
+        - "New Scene / Sim-to-Real NoiseProfile"
+        - "Hardware RobotAdapter (ROS 2 / Lerobot / Real Arm)"
+        - "Brain / VLA Adapter"
+        - "Tedcub Robot Bench Track / Metric"
+        - "SOP.md Memory / Anti-Poisoning Rule"
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation & Real-Physics Alignment
+      description: Explain the problem this solves while preserving zero-teleport / zero-cheat physical fidelity.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed Design & Verification Criteria
+      description: Describe the expected interface, verifier checks, and automated test coverage.

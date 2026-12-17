@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "tedcub-robot"
 version = "0.8.1"
 description = "Tedcub Robot: Isolated real-physics MuJoCo robots, Host Controller, SOP.md lifelong memory, dual-engine supervisor, and Robot Control Workbench"
-readme = "README.en.md"
+readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
 dependencies = [

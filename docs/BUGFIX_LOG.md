@@ -4,6 +4,15 @@
 
 ---
 
+## v0.8.1-r2 (2026-12-18) · GitHub 门面按 Tedcub 开源范式全面升级 + Ubuntu 26.04 CI 无头 OpenGL 修复
+
+- **根因与优化内容**：
+  1. **CI 无头 MuJoCo 依赖兼容修复（`.github/workflows/ci.yml`）**：GitHub `ubuntu-latest`（Ubuntu 26.04 Resolute）已移除废弃包 `libgl1-mesa-glx`，导致首轮 CI 在 `apt-get install` 阶段以退出码 100 失败；已替换为 `libgl1 libegl1 libegl-mesa0 libgles2 libglx-mesa0 libglfw3` 并按 `apt-cache policy libosmesa6-dev` 自动选择 `MUJOCO_GL=osmesa` 或 `MUJOCO_GL=egl + LIBGL_ALWAYS_SOFTWARE=1`。
+  2. **按 Tedcub 国际开源标准升级中英双语 README 与专属图标**：将默认 `README.md` 升级为英文主文档并对齐 `README.zh-CN.md`（移除旧 `README.en.md`，同步修正 `pyproject.toml` `readme = "README.md"`）；设计生成像素风 **Tedcub Robot** 专属透明圆角图标（`docs/assets/tedcub-robot-icon.png` 并同步工作台 PWA 图标），实拍 4 形态 × 4 场景真物理 MuJoCo 展示图（含无墙体遮挡高俯角卧室图），补充居中徽章栏、快捷导航、Visual Tour 2×2 网格、双 Mermaid 架构图、ASCII + 三张 SVG 基准图与 BibTeX 引用块。
+  3. **补齐 GitHub 社区健康标准与仓库元数据**：新增 `.github/ISSUE_TEMPLATE/`（`bug_report.yml`、`feature_request.yml`、`config.yml`）、`.github/PULL_REQUEST_TEMPLATE.md`、`CONTRIBUTING.md`、`SECURITY.md`、`THIRD_PARTY_NOTICES.md`，并纳入 `scripts/audit_release_hygiene.py` 静态审计；同步优化 GitHub 仓库 Description 与 20 个高检索 Topics。
+
+---
+
 ## v0.8.1 (2026-12-18) · 批判性审查 5 大开源发布硬伤全量清零 + 客户端深度重构脱敏（GitHub 首版就绪）
 
 - **审查发现与根因修复**：
