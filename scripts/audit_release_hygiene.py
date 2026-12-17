@@ -39,6 +39,9 @@ SAFE_DEMO_USERS = {
 }
 EXTERNAL_REPO_RE = re.compile(r"(chat-sop-os|_SOP中枢)")
 LEGACY_BRAND_RE = re.compile(r"(q5146242431|NeedleVox|LeanTake|needlevox\.hooosberg|leantake\.hooosberg|ios-simulator|ios_simulator)", re.IGNORECASE)
+TOKEN_COMPARE_RE = re.compile(
+    r"(TokenOptimizationStage|TOKEN_BENCHMARK_PROFILES|/api/token-optimization/|vs OpenCode|vs Gemini CLI|vs Codex/Claude|167K compact|270K compact|700K compact|aggregateTokenOptimizationSummary|openTokenCalibrator|getTokenOptimizationSummary)",
+)
 CHEAT_GT_RE = re.compile(r"\bmonitor_ground_truth\b")
 
 TEXT_SUFFIXES = {".py", ".ts", ".tsx", ".js", ".mjs", ".md", ".json", ".toml", ".sh", ".html", ".css", ".yaml", ".yml"}
@@ -146,6 +149,8 @@ def run_audit(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             if rel != "scripts/audit_release_hygiene.py":
                 if LEGACY_BRAND_RE.search(line):
                     findings.append(AuditFinding("FAIL", "legacy_unstripped_reference", rel, idx, line.strip()[:120]))
+                if TOKEN_COMPARE_RE.search(line):
+                    findings.append(AuditFinding("FAIL", "competitor_token_comparison_leak", rel, idx, line.strip()[:120]))
 
             # 5. Blind-box cheating check inside agent-facing chat / prompt modules
             if rel.startswith("src/embodied_studio/chat/") and CHEAT_GT_RE.search(line):

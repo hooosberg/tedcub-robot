@@ -31,7 +31,7 @@ const VALID_SETTINGS_TABS: ReadonlySet<SettingsTabId> = new Set<SettingsTabId>([
   "about",
 ]);
 
-export type RailSectionId = "chats" | "contacts" | "token-opt" | "robot-console";
+export type RailSectionId = "chats" | "contacts" | "robot-console";
 
 export interface SelectedContactRef {
   kind: "persona" | "room";
@@ -210,11 +210,9 @@ function parseWorkspaceState(raw: string | null): PersistedWorkspaceState | null
     const rail: RailSectionId =
       parsed.rail === "contacts"
         ? "contacts"
-        : parsed.rail === "token-opt"
-          ? "token-opt"
-          : parsed.rail === "robot-console"
-            ? "robot-console"
-            : "chats";
+        : parsed.rail === "robot-console"
+          ? "robot-console"
+          : "chats";
     const rawContact = parsed.selectedContact as Record<string, unknown> | null | undefined;
     const selectedContact: SelectedContactRef | null =
       rawContact &&

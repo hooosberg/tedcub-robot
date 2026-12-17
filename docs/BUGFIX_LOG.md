@@ -4,6 +4,20 @@
 
 ---
 
+## v0.8.1-r3 (2026-12-18) · GitHub 公开版合规剥离「Token 省流对比」面板（路线 A）
+
+- **合规决策**：在公开开源分支（`public-release` → `origin/main`）剥离客户端中带有竞品基线对比的「Token 优化 / 省流与账单」独立面板与模拟基线表，避免参赛与开源发布场景下的商标及竞品对比合规风险；底层 60K/90K 分段接力、KV-Cache 前缀锁与 200K 防翻倍保护逻辑保持在后台静默运行。
+- **核心改动**：
+  1. **前端 UI 与 API 剥离**：移除 `TokenOptimizationStage.tsx`，从 `App.tsx`、`ActivityRail.tsx`、`MobileNavDrawer.tsx`、`workspace-state.ts`、`i18n.ts` 与 `api.ts` 移除侧栏入口及 `/api/token-optimization/*` 调用（保留 `LlmSettingsDialog.tsx` 内的纯模型推荐档位徽章）。
+  2. **服务端与内核清理**：从 `studio-app/packages/server/src/index.ts` 移除 `/api/token-optimization/summary` 与 `/api/token-optimization/open-calibrator` 接口；从 `studio-app/packages/sop-kernel/src/model-token-profile.ts` 与 `verify-model-token-profile.ts` 移除 `TOKEN_BENCHMARK_PROFILES`、`aggregateTokenOptimizationSummary` 及相关竞品对比单测。
+  3. **静态合规门禁防回流**：在 `scripts/audit_release_hygiene.py` 新增 `competitor_token_comparison_leak` 规则，阻断上述对比面板或竞品基线字样回流至公开代码库。
+- **回归验证**：
+  - `cd studio-app && npm run typecheck && npm run build:web && npm run build:server`：**0 错误通过**；
+  - `cd studio-app && npm run test:token-opt && npm run test:gemini-robotics && npm run test:exec-status`：全绿通过；
+  - `.venv/bin/python scripts/audit_release_hygiene.py`：**`PASS | files=299 | fails=0 | warns=0`**。
+
+---
+
 ## v0.8.1-r2 (2026-12-18) · GitHub 门面按 Tedcub 开源范式全面升级 + Ubuntu 26.04 CI 无头 OpenGL 修复
 
 - **根因与优化内容**：

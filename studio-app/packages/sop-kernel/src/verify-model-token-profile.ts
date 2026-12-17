@@ -3,7 +3,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  aggregateTokenOptimizationSummary,
   buildModelTokenKey,
   computeGeneralizedEoqPrediction,
   resolveEffectiveSoftTokenLimit,
@@ -87,9 +86,7 @@ function run(): void {
   });
   assert.equal(manualKnown.effectiveLimit, 90000, "Manual mode must never be overridden by model switch");
 
-  // 6. Peer-auditable counterfactual savings aggregation (apples-to-apples 90% cache discount)
-  const nowMs = Date.parse("2026-12-13T12:00:00.000Z");
-  // Simulate a 12-turn continuous agent room with 15 tool calls/turn
+  // 6. Local trace telemetry fixture (used in section 9)
   const sampleTraces: TurnTrace[] = Array.from({ length: 12 }, (_, idx) => {
     const isFree = idx === 11;
     return {
@@ -121,49 +118,7 @@ function run(): void {
     };
   });
 
-  const cons = aggregateTokenOptimizationSummary(sampleTraces, { days: 7, nowMs, baseline: "conservative" });
-  const std = aggregateTokenOptimizationSummary(sampleTraces, { days: 7, nowMs, baseline: "standard" });
-  const large = aggregateTokenOptimizationSummary(sampleTraces, { days: 7, nowMs, baseline: "large_window" });
-
-  assert.equal(std.totals.turns, 12);
-  assert.equal(std.dailySeries.length, 7);
-  assert.equal(std.benchmark.id, "standard");
-  assert.ok(std.totals.baselineBillableTokens > std.totals.tedcubBillableTokens, "Counterfactual baseline must exceed Tedcub billable");
-  assert.ok(std.totals.netSavingsRate > 0.2 && std.totals.netSavingsRate < 0.9, `Net savings rate should be realistic, got ${std.totals.netSavingsRate}`);
-  assert.ok(std.totals.estimatedSavedUsd > 0, "Should compute positive reference USD savings on paid turns");
-  assert.ok(
-    cons.totals.estimatedSavedTokens <= std.totals.estimatedSavedTokens &&
-      std.totals.estimatedSavedTokens <= large.totals.estimatedSavedTokens,
-    "Higher native compaction thresholds must yield monotonically >= savings",
-  );
-  assert.ok(std.mechanisms.rollover.baselineAvgDepth > std.mechanisms.rollover.tedcubMedianDepth);
-  assert.ok(std.mechanisms.sopPrefixLock.cacheHitRate > 0.9);
-  assert.equal(std.rawUsage.turns, 12);
-  assert.equal(std.rawUsage.toolCalls, 180);
-  assert.equal(
-    std.rawUsage.totalTokens,
-    std.rawUsage.freshInputTokens + std.rawUsage.cacheReadTokens + std.rawUsage.outputTokens,
-  );
-  assert.ok(std.rawUsage.apiEquivalentUsd > 0, "Raw usage API equivalent USD should be positive on paid turns");
-  assert.equal(std.rawUsage.byModel.length, 2, "Should split raw usage into 2 distinct provider/model entries");
-
-  // Local/free-only rooms must report positive cloud-API market-equivalent USD value (never $0)
-  const localOnly = aggregateTokenOptimizationSummary(
-    sampleTraces.map((t) => ({ ...t, engineMode: "ollama", model: "qwen3:8b" })),
-    { days: 7, nowMs, baseline: "standard" },
-  );
-  assert.ok(localOnly.totals.estimatedSavedUsd > 0, "Local/free models must report positive market-equivalent saved USD");
-  assert.ok(localOnly.rawUsage.apiEquivalentUsd > 0, "Local/free models must report positive market-equivalent raw API USD");
-
-  // Fresh-user cold start (0 traces) must be 100% safe without NaN/Infinity
-  const emptySummary = aggregateTokenOptimizationSummary([], { days: 7, nowMs, baseline: "standard" });
-  assert.equal(emptySummary.totals.turns, 0);
-  assert.equal(emptySummary.totals.netSavingsRate, 0);
-  assert.equal(emptySummary.rawUsage.apiEquivalentUsd, 0);
-  assert.equal(emptySummary.rawUsage.byModel.length, 0);
-  assert.equal(emptySummary.dailySeries.length, 7);
-
-  // 7. Per-model binding (`modelTokenOverrides`) isolation & priority (docs/29)
+  // 7. Per-model binding (`modelTokenOverrides`) isolation & priority
   const claudeKey = buildModelTokenKey("claude-cli", "claude-sonnet-4");
   const overrides = {
     [claudeKey]: {

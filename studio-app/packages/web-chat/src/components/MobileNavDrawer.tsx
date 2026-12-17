@@ -1,5 +1,5 @@
 import React from "react";
-import { AlarmClock, Gauge, MessageCircle, Settings, Terminal, Users } from "lucide-react";
+import { AlarmClock, MessageCircle, Settings, Terminal, Users } from "lucide-react";
 import type { HealthInfo } from "../api";
 import { useAppPreferences } from "../preferences";
 import type { ScheduleIndicatorState } from "../plugins/scheduler";
@@ -113,19 +113,6 @@ export function MobileNavDrawer({
               <span>{t("rail.schedules.short")}</span>
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={() => {
-              onSelectRail("token-opt");
-              onClose();
-            }}
-            aria-label={t("rail.tokenOpt")}
-            className={tabBtnCls(activeRail === "token-opt" && !schedulerActive)}
-          >
-            <Gauge className="h-[18px] w-[18px]" />
-            <span>{t("rail.tokenOpt.short")}</span>
-          </button>
 
           <button
             type="button"

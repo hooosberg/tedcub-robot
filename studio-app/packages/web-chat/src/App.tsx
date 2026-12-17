@@ -145,7 +145,6 @@ import {
   formatFontScalePercent,
   useAppPreferences,
 } from "./preferences";
-import { TokenOptimizationStage } from "./components/TokenOptimizationStage";
 import {
   findDirectRoomForPersona,
   isManagerRoom,
@@ -4944,22 +4943,6 @@ export default function App() {
     void handleSend(prompt);
   }, [pendingRoomAutoSend, draftMode, activeRoomId]);
 
-  const handleStartTokenCalibration = useCallback(async () => {
-    const res = await api.openTokenCalibrator(language === "en" ? "en" : "zh-CN");
-    if (sending || reviewRunning) {
-      detachForegroundTurnToBackground();
-    }
-    setRooms(res.rooms);
-    setPersonas(res.personas);
-    setDraftMode(false);
-    setDraftNotices([]);
-    setActiveRail("chats");
-    setActiveRoomId(res.room.id);
-    loadComposerDraftForKey(res.room.id);
-    void loadRoomMessages(res.room.id);
-    setPendingRoomAutoSend({ roomId: res.room.id, prompt: res.prompt });
-  }, [language, sending, reviewRunning]);
-
   useEffect(() => {
     registerManagerToggle((room) => {
       if (isManagerRoom(room)) {
@@ -7330,19 +7313,6 @@ export default function App() {
             ref={unifiedCardRef}
             className="tedcub-unified-card relative h-full min-w-0 flex-1 overflow-clip"
           >
-            {activeRail === "token-opt" && (
-              <div className="absolute inset-0 z-30 flex flex-col overflow-hidden bg-white">
-                <TokenOptimizationStage
-                  health={health}
-                  onToggleMobileSidebar={() => setMobileSidebarOpen(true)}
-                  onConfigUpdated={async () => {
-                    await refreshAll();
-                  }}
-                  onOpenModelSettings={() => openSettingsWindow("model")}
-                  onStartCalibration={handleStartTokenCalibration}
-                />
-              </div>
-            )}
             {activeRail === "robot-console" && (
               <div className="absolute inset-0 z-30 flex flex-col overflow-hidden bg-white">
                 <RobotConsoleStage

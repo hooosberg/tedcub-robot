@@ -341,112 +341,6 @@ export interface ActiveTokenOptimizationState {
   profile: ModelTokenProfileInfo;
 }
 
-export type TokenBenchmarkId = "conservative" | "standard" | "large_window";
-
-export interface TokenBenchmarkProfile {
-  id: TokenBenchmarkId;
-  labelZh: string;
-  labelEn: string;
-  shortLabelZh: string;
-  shortLabelEn: string;
-  compactThresholdTokens: number;
-  cliffThresholdTokens: number;
-  cliffMultiplier: number;
-}
-
-export interface TokenOptimizationDailyPoint {
-  date: string;
-  turns: number;
-  freshInputTokens: number;
-  cacheReadTokens: number;
-  outputTokens: number;
-  rawTotalTokens: number;
-  rawApiEquivalentUsd: number;
-  tedcubBillableTokens: number;
-  baselineBillableTokens: number;
-  estimatedSavedTokens: number;
-  estimatedSavedUsd: number;
-  rolloverCount: number;
-}
-
-export interface TokenRawModelBreakdown {
-  provider: string;
-  model: string;
-  familyLabel: string;
-  turns: number;
-  toolCalls: number;
-  freshInputTokens: number;
-  cacheReadTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-  apiEquivalentUsd: number;
-  apiEquivalentCny: number;
-  referenceInputUsdPer1M: number;
-  referenceOutputUsdPer1M: number;
-}
-
-export interface TokenRawUsageSummary {
-  turns: number;
-  toolCalls: number;
-  freshInputTokens: number;
-  cacheReadTokens: number;
-  outputTokens: number;
-  totalTokens: number;
-  apiEquivalentUsd: number;
-  apiEquivalentCny: number;
-  byModel: TokenRawModelBreakdown[];
-}
-
-export interface TokenOptimizationMechanisms {
-  rollover: {
-    count: number;
-    tedcubMedianDepth: number;
-    baselineAvgDepth: number;
-    savedTokens: number;
-  };
-  cliffShield: {
-    safeRate: number;
-    tedcubCliffTurns: number;
-    baselineCliffTurns: number;
-    savedTokens: number;
-  };
-  sopPrefixLock: {
-    cacheHitRate: number;
-    cacheReadTokens: number;
-    avgSystemPromptChars: number;
-    uniqueSegments: number;
-  };
-}
-
-export interface TokenOptimizationSummaryResponse {
-  summary: {
-    days: number;
-    benchmark: TokenBenchmarkProfile;
-    cacheDiscountFactor: number;
-    usdToCnyRate: number;
-    totals: {
-      turns: number;
-      freshInputTokens: number;
-      cacheReadTokens: number;
-      outputTokens: number;
-      totalPromptTokens: number;
-      cacheHitRate: number;
-      rolloverCount: number;
-      tedcubBillableTokens: number;
-      baselineBillableTokens: number;
-      netSavingsRate: number;
-      estimatedSavedTokens: number;
-      estimatedSavedUsd: number;
-      estimatedSavedCny: number;
-    };
-    mechanisms: TokenOptimizationMechanisms;
-    rawUsage: TokenRawUsageSummary;
-    dailySeries: TokenOptimizationDailyPoint[];
-  };
-  context: ContextStrategyConfig;
-  tokenOptimization: ActiveTokenOptimizationState;
-}
-
 export interface HealthInfo {
   ok: boolean;
   app?: {
@@ -2199,11 +2093,6 @@ export const api = {
       body: JSON.stringify(typeof timeoutMs === "number" ? { timeoutMs } : {}),
     }),
 
-  getTokenOptimizationSummary: (days = 14, baseline: TokenBenchmarkId = "standard") =>
-    jsonFetch<TokenOptimizationSummaryResponse>(
-      `/api/token-optimization/summary?days=${encodeURIComponent(String(days))}&baseline=${encodeURIComponent(baseline)}`,
-    ),
-
   updateContextConfig: (
     payload: Partial<ContextStrategyConfig> & {
       modelTokenOverride?: {
@@ -2228,19 +2117,6 @@ export const api = {
         body: JSON.stringify(payload),
       },
     ),
-
-  openTokenCalibrator: (locale?: string) =>
-    jsonFetch<{
-      ok: boolean;
-      room: VirtualRoom;
-      rooms: VirtualRoom[];
-      personas: Persona[];
-      prompt: string;
-      tokenOptimization: ActiveTokenOptimizationState;
-    }>("/api/token-optimization/open-calibrator", {
-      method: "POST",
-      body: JSON.stringify({ locale }),
-    }),
 
   listProviders: () =>
     jsonFetch<{

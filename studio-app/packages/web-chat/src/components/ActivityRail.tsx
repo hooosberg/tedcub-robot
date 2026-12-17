@@ -1,5 +1,5 @@
 import React from "react";
-import { AlarmClock, Gauge, MessageCircle, RefreshCw, Settings, Terminal, Users } from "lucide-react";
+import { AlarmClock, MessageCircle, RefreshCw, Settings, Terminal, Users } from "lucide-react";
 import type { HealthInfo } from "../api";
 import { useAppPreferences } from "../preferences";
 import type { ScheduleIndicatorState } from "../plugins/scheduler";
@@ -190,19 +190,8 @@ export const ActivityRail = React.memo(function ActivityRail({
             ) : null}
           </button>
         )}
-        {/* 4. Token Optimization (standalone savings & context strategy panel) */}
-        <button
-          type="button"
-          onClick={() => onSelectRail("token-opt")}
-          title={t("rail.tokenOpt")}
-          aria-label={t("rail.tokenOpt")}
-          aria-pressed={activeRail === "token-opt" && !schedulerActive}
-          className={navBtnCls(activeRail === "token-opt" && !schedulerActive)}
-        >
-          <Gauge className="h-[19px] w-[19px]" />
-        </button>
 
-        {/* 5. Robot Debug & Run Console (isolated diagnostics, 4-layer faults, modular sensors & SOP) */}
+        {/* 4. Robot Debug & Run Console (isolated diagnostics, 4-layer faults, modular sensors & SOP) */}
         <button
           type="button"
           onClick={() => onSelectRail("robot-console")}
