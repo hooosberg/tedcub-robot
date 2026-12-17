@@ -9,6 +9,7 @@
     <a href="https://github.com/hooosberg/SOP.md"><img src="https://img.shields.io/badge/底层协议-SOP.md%20v0.3-10b981" alt="底层协议 SOP.md v0.3" /></a>
     <a href="./docs/TECHNICAL_REPORT.md"><img src="https://img.shields.io/badge/原生适配-Gemini%20Robotics--ER-2563eb" alt="原生适配 Gemini Robotics-ER" /></a>
     <a href="./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf"><img src="https://img.shields.io/badge/工程技术报告-v0.8.1%20(PDF)-0f766e" alt="工程技术报告 PDF" /></a>
+    <a href="https://doi.org/10.5281/zenodo.25362312"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25362312.svg" alt="DOI: 10.5281/zenodo.25362312" /></a>
     <a href="./docs/TECHNICAL_REPORT.md"><img src="https://img.shields.io/badge/开源基准-三赛道可复现-059669" alt="三赛道可复现基准" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-555555" alt="Apache-2.0 协议" /></a>
     <img src="https://img.shields.io/badge/双语文档-EN%20%7C%20%E4%B8%AD%E6%96%87-6366f1" alt="中英双语" />
@@ -221,7 +222,7 @@ tedcub-robot/
 
 ## 相关生态、引用与开源协议
 
-- **工程技术报告（`v0.8.1`）**：[docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md) · [独立 PDF](./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [系统架构总览](./docs/ARCHITECTURE.md) · [阶段开发目标（M1–M4）](./docs/DEVELOPMENT_GOALS.md)
+- **工程技术报告（`v0.8.1`）**：[docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md) · [独立 PDF](./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [Zenodo DOI（`10.5281/zenodo.25362312`）](https://doi.org/10.5281/zenodo.25362312) · [系统架构总览](./docs/ARCHITECTURE.md) · [阶段开发目标（M1–M4）](./docs/DEVELOPMENT_GOALS.md)
 - **Tedcub 开源家族**：[**SOP.md**](https://github.com/hooosberg/SOP.md)（纯文本工作流契约与 `trails.log` 底层协议） · [**Tedcub**](https://github.com/hooosberg/tedcub)（本地优先桌面聊天 OS 旗舰参考实例） · [**AgentLimb**](https://github.com/hooosberg/AgentLimb)（MIT Chrome MCP 浏览器控制桥）
 - **参与贡献与安全披露**：见 [CONTRIBUTING.md](./CONTRIBUTING.md)、[SECURITY.md](./SECURITY.md) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 - **开源协议**：基于 [Apache License 2.0](./LICENSE) 开源；引用元数据见 [CITATION.cff](./CITATION.cff)。
@@ -234,6 +235,7 @@ tedcub-robot/
   title        = {Tedcub Robot: Real-Physics MuJoCo Embodied Agent Workbench with Zero-Training SOP.md Lifelong Memory},
   version      = {0.8.1},
   year         = {2026},
+  doi          = {10.5281/zenodo.25362312},
   url          = {https://github.com/hooosberg/tedcub-robot},
   license      = {Apache-2.0}
 }

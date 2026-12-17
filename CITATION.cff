@@ -3,9 +3,10 @@ title: "Tedcub Robot: Zero-Training Lifelong SOP.md Memory, Deterministic Cerebe
 message: "If you use Tedcub Robot, Tedcub Robot Bench, or the SOP.md embodied memory protocol in your research or engineering work, please cite this repository."
 type: software
 authors:
-  - name: "Tedcub Robot Contributors"
+  - name: "Hooosberg"
 version: "0.8.1"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25362312"
 license: Apache-2.0
 repository-code: "https://github.com/hooosberg/tedcub-robot"
 url: "https://github.com/hooosberg/tedcub-robot"

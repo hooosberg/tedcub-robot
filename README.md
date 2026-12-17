@@ -9,6 +9,7 @@
     <a href="https://github.com/hooosberg/SOP.md"><img src="https://img.shields.io/badge/Powered%20by-SOP.md%20v0.3-10b981" alt="Powered by SOP.md v0.3" /></a>
     <a href="./docs/TECHNICAL_REPORT.md"><img src="https://img.shields.io/badge/Native-Gemini%20Robotics--ER-2563eb" alt="Native Gemini Robotics-ER" /></a>
     <a href="./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf"><img src="https://img.shields.io/badge/Technical%20Report-v0.8.1%20(PDF)-0f766e" alt="Technical Report PDF" /></a>
+    <a href="https://doi.org/10.5281/zenodo.25362312"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25362312.svg" alt="DOI: 10.5281/zenodo.25362312" /></a>
     <a href="./docs/TECHNICAL_REPORT.md#3-tedcub-robot-bench"><img src="https://img.shields.io/badge/Benchmark-3--Track%20Reproducible-059669" alt="3-Track Reproducible Benchmark" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-555555" alt="License: Apache-2.0" /></a>
     <img src="https://img.shields.io/badge/Language-EN%20%7C%20%E4%B8%AD%E6%96%87-6366f1" alt="Bilingual EN / 中文" />
@@ -16,11 +17,13 @@
   <p>
     <strong>English</strong> ·
     <a href="./README.zh-CN.md">简体中文</a> ·
+    <a href="https://hooosberg.com/en/apps/tedcub-robot/?utm_source=tedcub_robot&utm_medium=readme">Product Overview</a> ·
     <a href="./docs/TECHNICAL_REPORT.md">Technical Report</a> (<a href="./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf">PDF</a>) ·
     <a href="./docs/ARCHITECTURE.md">Architecture</a> ·
     <a href="https://github.com/hooosberg/tedcub-robot/releases/tag/v0.8.1">Release v0.8.1 (1080p MP4 + PDF)</a> ·
     <a href="https://github.com/hooosberg/SOP.md">SOP.md Protocol Core</a> ·
     <a href="https://github.com/hooosberg/tedcub">Tedcub Desktop OS</a> ·
+    <a href="https://github.com/hooosberg/AgentLimb">AgentLimb (Chrome MCP)</a> ·
     <a href="./THIRD_PARTY_NOTICES.md">Open-Source Notices</a>
   </p>
 </div>
@@ -221,8 +224,15 @@ tedcub-robot/
 
 ## Related Ecosystem, Citation & License
 
-- **Technical Report (`v0.8.1`)**: [docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md) · [Standalone PDF](./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [Architecture Overview](./docs/ARCHITECTURE.md) · [Development Goals (M1–M4)](./docs/DEVELOPMENT_GOALS.md)
-- **Tedcub Open-Source Family**: [**SOP.md**](https://github.com/hooosberg/SOP.md) (plain-text workflow contract & `trails.log` protocol core) · [**Tedcub**](https://github.com/hooosberg/tedcub) (local-first desktop chat OS reference app) · [**AgentLimb**](https://github.com/hooosberg/AgentLimb) (MIT Chrome MCP bridge)
+- **Product Overview & Technical Report (`v0.8.1`)**: [Product Overview (hooosberg.com)](https://hooosberg.com/en/apps/tedcub-robot/?utm_source=tedcub_robot&utm_medium=readme) · [docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md) · [Standalone PDF](./docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [Zenodo DOI (`10.5281/zenodo.25362312`)](https://doi.org/10.5281/zenodo.25362312) · [Architecture Overview](./docs/ARCHITECTURE.md) · [Development Goals (M1–M4)](./docs/DEVELOPMENT_GOALS.md)
+- **Tedcub × `SOP.md` Open-Source Ecosystem Index**:
+
+| Repository | Role in the Stack | Key Cross-Pollination | Links |
+|---|---|---|---|
+| **[`hooosberg/SOP.md`](https://github.com/hooosberg/SOP.md)** | Protocol core (`*.sop.md`, `trails.log`, `run.yaml`, zero-dep CLI & MCP) | Backported the 6-layer anti-poisoning write-back gate (`v0.3.14`) validated in Tedcub Robot | [GitHub](https://github.com/hooosberg/SOP.md) · [Overview](https://hooosberg.com/sop/?utm_source=tedcub_robot&utm_medium=readme) · [PyPI](https://pypi.org/project/sop-md/) |
+| **[`hooosberg/tedcub`](https://github.com/hooosberg/tedcub)** | Local-first AI Desktop Chat OS (flagship desktop reference app) | Shares `SOP.md` procedural memory, bounded context economics, sensory membrane dehydration & Andon circuit-breaker | [GitHub](https://github.com/hooosberg/tedcub) · [Site](https://tedcub.hooosberg.com/?utm_source=tedcub_robot&utm_medium=readme) · [Tech Report](https://hooosberg.com/sop/report/?utm_source=tedcub_robot&utm_medium=readme) |
+| **[`hooosberg/tedcub-robot`](https://github.com/hooosberg/tedcub-robot)** *(this repo)* | Real-physics MuJoCo embodied agent workbench & 3-track benchmark | Proves zero-training `SOP.md` lifelong memory under strict 1mm physics & native `Gemini Robotics-ER` | [GitHub](https://github.com/hooosberg/tedcub-robot) · [Overview](https://hooosberg.com/en/apps/tedcub-robot/?utm_source=tedcub_robot&utm_medium=readme) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25362312) |
+| **[`hooosberg/AgentLimb`](https://github.com/hooosberg/AgentLimb)** | Stateless MIT Chrome MCP browser hands | Pairs with Tedcub & `SOP.md` for real-browser execution with post-action state delta & 4-layer fault tags | [GitHub](https://github.com/hooosberg/AgentLimb) · [Site](https://agentlimb.com/?utm_source=tedcub_robot&utm_medium=readme) |
 - **Contributing & Security**: See [CONTRIBUTING.md](./CONTRIBUTING.md), [SECURITY.md](./SECURITY.md), and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 - **License**: Released under the [Apache License 2.0](./LICENSE).
 
@@ -236,6 +246,7 @@ If you use **Tedcub Robot**, `Tedcub Robot Bench`, or the 6-rule anti-poisoning 
   title        = {Tedcub Robot: Real-Physics MuJoCo Embodied Agent Workbench with Zero-Training SOP.md Lifelong Memory},
   version      = {0.8.1},
   year         = {2026},
+  doi          = {10.5281/zenodo.25362312},
   url          = {https://github.com/hooosberg/tedcub-robot},
   license      = {Apache-2.0}
 }
