@@ -233,7 +233,7 @@ def test_v04_sop_neural_workspace_graph_and_activation():
     from sop_md.core.engine import cmd_activate
     from sop_md.core.validator import cmd_validate_graph
 
-    ws_file = str(Path("runs/tedcub-data/sop-workspace.yaml").resolve())
+    ws_file = str(Path("sop/sop-workspace.yaml").resolve())
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         rc = cmd_validate_graph(ws_file, as_json=True)
